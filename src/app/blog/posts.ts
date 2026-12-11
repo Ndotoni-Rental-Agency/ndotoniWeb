@@ -250,9 +250,9 @@ export const blogPosts: BlogPost[] = [
     description: 'Linganisha wilaya na mitaa ya Dar es Salaam kwa safari, aina ya makazi na mtindo wa maisha — kisha angalia nyumba zinazopatikana sasa.',
     category: 'Maeneo',
     date: '2026-05-25',
-    updated: '2026-11-07',
+    updated: '2026-12-10',
     photo: 0,
-    intro: 'Dar es Salaam ni jiji kubwa lenye maisha tofauti kati ya mtaa na mtaa. Badala ya kuuliza “eneo gani ni bora?”, uliza “eneo gani linafaa ratiba yangu, bajeti yangu na familia yangu?”. Mwongozo huu unaeleza tabia ya maeneo makuu na jinsi ya kuyalinganisha.',
+    intro: 'Nyumba yenye kodi unayoweza kulipa inaweza kuwa mbali na kazi kiasi cha kuongeza gharama zako za kila siku. Kabla ya kuchagua mtaa Dar es Salaam, linganisha safari, fedha za kuhamia na huduma za nyumba. Anza na maeneo yaliyo kwenye njia zako, kisha panga kutembelea nyumba zinazokufaa.',
     takeaways: [
       'Chagua eneo kwa safari yako ya kila siku kwanza, kisha bajeti.',
       'Bei hubadilika kwa nyumba, si kwa jina la mtaa pekee — angalia matangazo ya sasa.',
@@ -260,6 +260,56 @@ export const blogPosts: BlogPost[] = [
       'Tembelea saa za asubuhi na jioni kabla ya kuamua.',
     ],
     sections: [
+      {
+        "title": "Anza na safari zako za kila siku",
+        "blocks": [
+          {
+            "p": "Andika sehemu unazohitaji kufika mara nyingi: kazini, chuoni, shuleni au kwenye biashara. Kisha linganisha njia ya kufika huko kutoka kila nyumba. Jina la wilaya pekee halitoshi; omba pin ya nyumba na ujue utatembea umbali gani hadi kituoni."
+          },
+          {
+            "table": {
+              "head": [
+                "Kabla ya kuchagua",
+                "Cha kuthibitisha"
+              ],
+              "rows": [
+                [
+                  "Safari ya asubuhi",
+                  "Jaribu njia wakati ambao utakuwa unasafiri, si mchana pekee."
+                ],
+                [
+                  "Bajeti ya mwezi",
+                  "Jumlisha kodi, usafiri na huduma ulizoambiwa utalipia."
+                ],
+                [
+                  "Fedha ya kuhamia",
+                  "Uliza miezi ya kodi ya awali, amana na ada zozote kando."
+                ],
+                [
+                  "Nyumba uliyoiona mtandaoni",
+                  "Thibitisha kuwa bado inapatikana na ni nyumba ileile utakayotembelea."
+                ]
+              ]
+            }
+          },
+          {
+            "p": "Kwa hesabu ya fedha za kuanzia, soma [gharama za kupanga nyumba](/blog/gharama-za-kupanga-nyumba). Tumia kiasi ulichothibitishiwa kwa nyumba husika, badala ya kudhani nyumba zote za eneo moja zina masharti sawa."
+          }
+        ]
+      },
+      {
+        "title": "Ujumbe wa kuanza nao unapotafuta nyumba",
+        "blocks": [
+          {
+            "tip": "“Habari, natafuta nyumba ya [vyumba] karibu na [eneo/kituo]. Bajeti yangu ya kodi ni TZS [kiasi] kwa mwezi, na ninahitaji kuhamia [tarehe]. Naomba pin, picha za sasa, miezi ya kulipa mapema na gharama nyingine kabla ya kupanga kutembelea.”",
+            "title": "Badilisha sehemu zilizo kwenye mabano"
+          },
+          {
+            "p": "Ukipata tangazo linalokufaa, tuma kiungo chake pamoja na maswali yako. Hii inapunguza kuchanganya nyumba zenye bei au maelezo yanayofanana."
+          }
+        ]
+      },
+
       {
         title: 'Jinsi ya kutumia mwongozo huu',
         blocks: [

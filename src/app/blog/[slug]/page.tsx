@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import { ArticleSections } from '@/components/blog/ArticleBody';
 import { Cover } from '@/components/blog/Cover';
 import { photography } from '../photography';
@@ -65,15 +65,15 @@ export default function BlogPostPage({ params }: Props) {
   };
 
   return (
-    <div className="min-h-screen bg-ink-50 pb-20 text-ink-900">
+    <div className="min-h-screen bg-white pb-20 text-ink-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
 
-      <header className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      <header className="mx-auto max-w-6xl px-5 pt-8 sm:px-8 sm:pt-14 lg:px-8">
         <Link href="/blog" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-500 hover:text-brand-700"><ArrowLeft size={16} aria-hidden="true" /> Blog</Link>
-        <div className="mt-4 max-w-3xl">
+        <div className="mt-4 max-w-[800px]">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">{post.category}</p>
-          <h1 className="mt-4 text-balance text-4xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-[56px]">{post.title}</h1>
-          <p className="mt-5 text-lg leading-8 text-ink-500">{post.description}</p>
+          <h1 className="mt-4 text-balance text-[34px] font-semibold leading-[1.14] tracking-[-0.025em] sm:text-5xl lg:text-[54px]">{post.title}</h1>
+          <p className="mt-5 max-w-[65ch] text-lg leading-8 text-ink-600 sm:text-xl">{post.description}</p>
           <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-500">
             <span className="font-semibold text-ink-800">Timu ya Ndotoni</span><span aria-hidden="true">·</span>
             {post.updated && post.updated !== post.date
@@ -88,16 +88,23 @@ export default function BlogPostPage({ params }: Props) {
         </figure>}
       </header>
 
-      <div className="mx-auto mt-10 grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:px-8">
+      <div className="mx-auto mt-10 grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,700px)_240px] lg:gap-16 lg:px-8">
         <article lang="sw" className="min-w-0 max-w-[700px]">
-          <p className="text-xl leading-9 text-ink-800">{post.intro}</p>
+          <p className="text-[19px] leading-[1.8] text-ink-900 sm:text-[21px]">{post.intro}</p>
 
-          <section aria-labelledby="kwa-ufupi" className="mt-8 rounded-3xl bg-white p-6 ring-1 ring-ink-100 sm:p-8">
-            <h2 id="kwa-ufupi" className="text-sm font-bold uppercase tracking-[0.14em] text-brand-700">Kwa ufupi</h2>
+          <section aria-labelledby="kwa-ufupi" className="mt-8 border-l-2 border-brand-600 bg-ink-50 p-5 sm:p-7">
+            <h2 id="kwa-ufupi" className="text-sm font-semibold text-brand-800">Kwa ufupi</h2>
             <ul className="mt-4 space-y-3">
-              {post.takeaways.map(t => <li key={t} className="flex gap-3 leading-7 text-ink-800"><span className="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-brand-500 text-white"><Check size={13} strokeWidth={3} aria-hidden="true" /></span>{t}</li>)}
+              {post.takeaways.map(t => <li key={t} className="flex gap-3 leading-7 text-ink-800"><span aria-hidden="true" className="mt-3 h-1 w-1 flex-none rounded-full bg-brand-600" /><span>{t}</span></li>)}
             </ul>
           </section>
+
+          <details className="mt-8 border-y border-ink-200 py-3 lg:hidden">
+            <summary className="cursor-pointer py-2 text-sm font-semibold text-ink-800">Katika makala hii</summary>
+            <nav aria-label="Yaliyomo" className="pb-3 pt-2">
+              <ol className="space-y-1">{post.sections.map((s, i) => <li key={s.title}><a href={`#sehemu-${i + 1}`} className="block py-2 text-sm leading-6 text-brand-800 underline decoration-brand-200 underline-offset-4">{s.title}</a></li>)}</ol>
+            </nav>
+          </details>
 
           <ArticleSections sections={post.sections} />
 
