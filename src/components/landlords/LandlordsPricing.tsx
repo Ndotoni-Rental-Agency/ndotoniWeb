@@ -17,34 +17,12 @@ interface PricingTier {
 
 const PRICING_TIERS: PricingTier[] = [
   {
-    nameKey: 'freeTierName',
-    price: 'Bure',
-    durationKey: 'freeTierDuration',
-    bestForKey: 'freeTierBestFor',
-    featuresKeys: ['feature_listing', 'feature_whatsapp', 'feature_photos'],
+    nameKey: 'freeTierName', price: 'TZS 0', durationKey: 'freeTierDuration',
+    bestForKey: 'freeTierBestFor', featuresKeys: ['feature_listing', 'feature_whatsapp', 'feature_photos'],
   },
   {
-    nameKey: 'perListingName',
-    price: 'TZS 25,000',
-    durationKey: 'perListingDuration',
-    bestForKey: 'perListingBestFor',
-    featuresKeys: ['feature_listing', 'feature_whatsapp', 'feature_photos', 'feature_priority'],
-  },
-  {
-    nameKey: 'monthlyName',
-    price: 'TZS 100,000',
-    durationKey: 'monthlyDuration',
-    bestForKey: 'monthlyBestFor',
-    featuresKeys: ['feature_unlimited', 'feature_whatsapp', 'feature_photos', 'feature_priority', 'feature_analytics'],
-    highlight: true,
-    badge: 'Maarufu',
-  },
-  {
-    nameKey: 'yearlyName',
-    price: 'TZS 500,000',
-    durationKey: 'yearlyDuration',
-    bestForKey: 'yearlyBestFor',
-    featuresKeys: ['feature_unlimited', 'feature_whatsapp', 'feature_photos', 'feature_priority', 'feature_analytics', 'feature_support'],
+    nameKey: 'perListingName', price: 'TZS 0', durationKey: 'perListingDuration',
+    bestForKey: 'perListingBestFor', featuresKeys: ['feature_whatsapp', 'feature_photos'],
   },
 ];
 
@@ -93,7 +71,7 @@ export function LandlordsPricing() {
           </div>
 
           {/* Pricing grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-4">
+          <div className="mx-auto grid max-w-3xl grid-cols-1 gap-5 sm:grid-cols-2">
             {PRICING_TIERS.map((tier, index) => (
               <div
                 key={tier.nameKey}

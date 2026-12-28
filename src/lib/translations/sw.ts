@@ -1245,7 +1245,7 @@ export const sw = {
   
       benefit6Title: 'Bure Kabisa kwa Wamiliki',
       benefit6Description:
-        'Hakuna ada wala kamisheni kwa wamiliki. Wapangaji ndio hulipia huduma.',
+        'Kutangaza ni bure kwa wamiliki. Kwa sasa Ndotoni haitozi ada ya huduma kwa wapangaji.',
     },
   
     testimonials: {
@@ -1271,11 +1271,11 @@ export const sw = {
     },
   
     pricing: {
-      eyebrow: 'Tunapataje Mapato?',
+      eyebrow: 'Bei za sasa',
       heading1: 'Bure kwa Wamiliki.',
       headingHighlight: 'Daima.',
       subheading:
-        'Wapangaji hulipia huduma wanapopata nyumba. Wewe hulipi chochote.',
+        'Kutangaza ni bure kwa wamiliki. Hakuna ada ya huduma ya Ndotoni kwa wapangaji.',
     },
   
     whatsapp: {

@@ -1262,7 +1262,7 @@ about: {
         'We present tenant options. You decide who moves in. Always your call.',
       benefit6Title: '100% Free for You',
       benefit6Description:
-        'We earn from tenants, not from landlords. No fees. No commissions. No surprises.',
+        'Listing is free for landlords. Ndotoni currently charges no tenant service fee.',
     },
     testimonials: {
       eyebrow: 'Landlord stories',
@@ -1287,7 +1287,7 @@ about: {
       chatWithTeam: 'Chat with our team →',
       faq1Question: 'Is it really free for landlords?',
       faq1Answer:
-        'Yes. We visit, photograph, and market your property at zero cost. We earn from tenants who pay a service fee when they find a home through us.',
+        'Yes. We visit, photograph, and market your property at zero cost. Ndotoni currently charges no tenant service fee.',
       faq2Question: 'How fast will I get a tenant?',
       faq2Answer:
         'Most properties get a serious enquiry within 2 to 3 days. Well-located properties with fair pricing often fill within a week.',
@@ -1317,18 +1317,18 @@ about: {
       microcopy: 'Free for landlords · No contracts · Cancel anytime',
     },
     pricing: {
-      eyebrow: 'How we earn',
+      eyebrow: 'Current pricing',
       heading1: 'Free for landlords.',
       headingHighlight: 'Always.',
-      subheading: 'Tenants pay a service fee. You pay nothing.',
-      whatsappTitle: 'Tenants pay via M-Pesa',
-      whatsappDescription: 'Tenants pay Ndotoni when they find a home. You receive 100% of your rent.',
+      subheading: 'No listing fee for landlords. No service fee for tenants.',
+      whatsappTitle: 'No Ndotoni service fee',
+      whatsappDescription: 'Rent is still payable under your rental agreement. Ndotoni currently adds no tenant service fee.',
       freeTierName: 'Landlords',
       freeTierDuration: 'Always free',
       freeTierBestFor: 'We visit, photograph, and list for free',
       perListingName: 'Tenants',
-      perListingDuration: 'One-time fee',
-      perListingBestFor: 'Pay when they find a home through us',
+      perListingDuration: 'No service fee',
+      perListingBestFor: 'Find a home without a Ndotoni service fee',
       monthlyName: 'Premium',
       monthlyDuration: 'Coming soon',
       monthlyBestFor: 'Priority placement and analytics',
@@ -1343,7 +1343,7 @@ about: {
       feature_analytics: 'Tenant analytics',
       feature_support: 'Dedicated account manager',
       ctaButton: 'Get Started',
-      footnote: 'Zero cost for landlords · Tenants pay Ndotoni directly',
+      footnote: 'Free listings · No tenant service fee',
     },
     whatsapp: {
       eyebrow: 'WhatsApp First',

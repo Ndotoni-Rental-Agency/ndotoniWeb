@@ -138,18 +138,11 @@ export default function TermsOfServicePage() {
 
               <h3 className="text-xl font-semibold text-gray-900 mb-3">6.1 Service Fees</h3>
               <p className="text-gray-700 mb-4">
-                Ndotoni may charge fees for certain services, including but not limited to:
-              </p>
-              <ul className="list-disc pl-6 space-y-2 text-gray-700 mb-4">
-                <li>A service fee charged to tenants when a booking or application is completed</li>
-                <li>A listing fee charged to landlords for listings beyond the free tier, or for priority placement and other premium features (see Section 26)</li>
-                <li>Transaction processing fees</li>
-              </ul>
-              <p className="text-gray-700 mb-4">
-                All fees will be clearly disclosed before you complete a transaction and are quoted in
-                Tanzanian Shillings (TZS) unless stated otherwise. Except where required by law or expressly
-                stated in these Terms, service fees are non-refundable once the service they relate to has
-                been provided (for example, once a booking or application has been submitted).
+                Ndotoni currently charges no tenant service fee or landlord listing fee.
+                Rent, deposits and any property-specific charges remain payable under the applicable
+                rental agreement. Review the amounts and terms before making a payment. Any future
+                Ndotoni service fee will be disclosed before it applies. This waiver does not change
+                charges recorded on earlier transactions.
               </p>
 
               <h3 className="text-xl font-semibold text-gray-900 mb-3">6.2 Payment Processing</h3>
@@ -486,8 +479,8 @@ export default function TermsOfServicePage() {
               </p>
               <ul className="list-disc pl-6 space-y-2 text-gray-700 mb-4">
                 <li>Ndotoni will photograph, list, and market your property to potential tenants</li>
-                <li>A limited number of listings are free. Beyond that, Ndotoni charges a listing fee under one of our subscription plans (per-listing, 5-month, or 15-month) for additional listings, priority placement, or analytics features. Ndotoni also earns revenue by charging tenants a service fee</li>
-                <li>Current plan pricing is shown in your landlord dashboard before you purchase a plan, and may change with notice</li>
+                <li>Property listings are free for landlords. Ndotoni currently charges no tenant service fee.</li>
+                <li>Any future paid service will be disclosed before you choose to purchase it</li>
                 <li>You authorize Ndotoni staff to visit your property for photography and inspections at mutually agreed times</li>
                 <li>You confirm that you are the legal owner or authorized agent of the property being listed, and that you have the legal right to rent it out</li>
                 <li>You agree to provide accurate information about the property including availability, pricing, and condition</li>
