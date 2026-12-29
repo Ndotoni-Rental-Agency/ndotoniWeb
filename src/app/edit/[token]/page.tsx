@@ -241,6 +241,7 @@ function ErrorState({ message }: { message: string }) {
         <Home className="w-12 h-12 text-ink-400 mx-auto mb-4" />
         <h1 className="text-xl font-bold text-gray-800 mb-2">Kiungo Kimeisha au Si Sahihi</h1>
         <p className="text-gray-500 mb-4 text-sm">{message}</p>
+        <a href="https://wa.me/255790720329?text=customer%20service" target="_blank" rel="noopener noreferrer" className="mb-4 inline-block rounded-lg bg-emerald-800 px-5 py-3 text-sm font-semibold text-white">Zungumza na msaidizi / Customer service</a>
         <p className="text-xs text-gray-400">Rudi WhatsApp na bonyeza <strong>Hariri</strong> kupata kiungo kipya.</p>
       </div>
     </div>
