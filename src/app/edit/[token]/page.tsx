@@ -1,5 +1,6 @@
 'use client';
 
+import OwnerListingReviewPanel from '@/components/property/OwnerListingReviewPanel';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import PropertySectionEditor, { PropertyData } from '@/components/property/PropertySectionEditor';
@@ -12,6 +13,7 @@ const API_BASE = process.env.NEXT_PUBLIC_WHATSAPP_API_URL || '';
 // ── Types ──────────────────────────────────────────────────────────────────
 interface ApiResponse {
   mode: 'single' | 'multi';
+  review?: boolean;
   property?: PropertyData;
   properties?: PropertyData[];
   token: string;
@@ -60,7 +62,7 @@ export default function PropertyEditPage() {
       return;
     }
 
-    fetch(`${API_BASE}/edit-token/${token}`)
+    fetch(`${API_BASE}/edit-token/${encodeURIComponent(token)}`, { cache: 'no-store' })
       .then(async (res) => {
         if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Link not found or expired');
         return res.json();
@@ -85,6 +87,8 @@ export default function PropertyEditPage() {
 
   if (loading) return <Loader />;
   if (error || !data) return <ErrorState message={error || 'Property not found'} />;
+
+  if (data.review) return <OwnerListingReviewPanel properties={data.properties || []} token={token} expiresAt={data.expiresAt} sw={language === 'sw'} />;
 
   const expiryText = data.expiresAt ? `Link expires ${new Date(data.expiresAt).toLocaleString()}` : '';
 
