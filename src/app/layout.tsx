@@ -5,7 +5,7 @@ import 'leaflet/dist/leaflet.css'
 import { LayoutWrapper } from '@/components/layout'
 import ClientProviders from '@/components/providers/ClientProviders'
 import ErrorBoundary from '@/components/ui/ErrorBoundary'
-import { Analytics } from '@vercel/analytics/next'
+import SiteAnalytics from '@/components/SiteAnalytics'
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -147,7 +147,7 @@ export default function RootLayout({
           </ClientProviders>
         </ErrorBoundary>
 
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   )
