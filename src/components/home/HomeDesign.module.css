@@ -9,7 +9,6 @@
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  column-gap: 48px;
   align-items: center;
   max-width: 1280px;
   margin: auto;
@@ -127,6 +126,21 @@
 :global(.dark) .areaLink, :global(.dark) .searchField ~ .searchField { border-color: #374151; }
 :global(.dark) .typeLinks a { border-color: #4b5563; color: #e5e7eb; }
 
+/* From tablet up, the headline panel and the photo are one block. On phones they stack. */
+@media (min-width: 768px) {
+  .heroCopy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: stretch;
+    padding: 32px 32px 72px clamp(28px, 3.4vw, 48px);
+    border-radius: 16px 0 0 16px;
+    background: #17392a;
+  }
+  .heroCopy .heroTitle { color: #fff; font-size: clamp(32px, 4vw, 56px); }
+  .heroCopy .heroDescription { color: #d5e3da; }
+  .heroPhoto { border-radius: 0 16px 16px 0; }
+}
 @media (max-width: 1023px) {
   .propertyGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .areaGrid { grid-template-columns: 1fr 1fr; }
