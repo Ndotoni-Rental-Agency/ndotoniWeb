@@ -49,6 +49,18 @@ export default function HeroSection({
             : 'Find a place to settle in. Long-term homes for your next chapter.'}
         </p>
       </div>
+      {/* A saved copy, so the page never depends on a listing staying up */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        className={styles.heroPhoto}
+        src="/images/home-hero-1600.webp"
+        srcSet="/images/home-hero-800.webp 800w, /images/home-hero-1600.webp 1600w"
+        sizes="(max-width: 767px) 100vw, 720px"
+        width={1600}
+        height={1065}
+        fetchPriority="high"
+        alt={sw ? 'Nyumba yenye paa jekundu na nguzo za matofali huko Njiro, Arusha' : 'A house with a red tiled roof and brick pillars in Njiro, Arusha'}
+      />
       <div className={styles.searchWrap} id="home-search">
         <NaturalLanguageSearch
           filters={{ region: location.type === 'region' ? location.name : location.regionName, district: location.type === 'district' ? location.name : undefined, maxPrice: budget ? Number(budget) : undefined, propertyType: propertyType || undefined }}

@@ -6,19 +6,29 @@
 .home { background: #fff; color: #111827; }
 .main { max-width: 1280px; margin: auto; padding: 0 32px; }
 
-.hero { max-width: 1280px; margin: auto; padding: 56px 32px 0; }
-.heroCopy { margin-bottom: 28px; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: 48px;
+  align-items: center;
+  max-width: 1280px;
+  margin: auto;
+  padding: 32px 32px 0;
+}
+.heroCopy { padding-bottom: 40px; }
+.heroPhoto { width: 100%; height: clamp(320px, 34vw, 460px); border-radius: 16px; object-fit: cover; object-position: 50% 45%; }
 .heroTitle {
-  font-size: clamp(32px, 3.8vw, 48px);
+  font-size: clamp(32px, 4.4vw, 60px);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.08;
   letter-spacing: -.035em;
   text-wrap: balance;
   color: #111827;
 }
-.heroDescription { margin-top: 12px; max-width: 60ch; color: #4b5563; font-size: 17px; line-height: 1.6; }
+.heroDescription { margin-top: 16px; max-width: 38ch; color: #4b5563; font-size: 17px; line-height: 1.6; }
 
-.searchWrap { width: 100%; scroll-margin-top: 110px; }
+/* Sits across the bottom edge of the photo */
+.searchWrap { position: relative; z-index: 1; grid-column: 1 / -1; width: 100%; margin-top: -40px; scroll-margin-top: 110px; }
 .searchField { min-width: 0; padding: 8px 20px; border-radius: 10px; transition: background .15s; }
 .searchField ~ .searchField { border-left: 1px solid #e5e7eb; border-radius: 0 10px 10px 0; }
 .searchField:hover { background: #f9fafb; }
@@ -123,9 +133,11 @@
 }
 @media (max-width: 767px) {
   .main { padding: 0 20px; }
-  .hero { padding: 28px 20px 0; }
-  .heroCopy { margin-bottom: 20px; }
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 0; }
+  .heroCopy { padding-bottom: 20px; }
   .heroDescription { margin-top: 8px; font-size: 16px; }
+  .heroPhoto { height: 230px; }
+  .searchWrap { margin-top: -28px; }
   .searchField, .searchField ~ .searchField { padding: 10px 12px; border-radius: 0; }
   .searchField:nth-of-type(2) { border-left: 0; }
   .listings { padding: 16px 0 44px; }
