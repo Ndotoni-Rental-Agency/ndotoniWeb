@@ -2,7 +2,8 @@
 
 import { Property } from '@/API';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { toTitleCase, formatCurrency } from '@/lib/utils/common';
+import { toTitleCase } from '@/lib/utils/common';
+import { HomePrice, ListedPrice } from '@/components/property/HomePrice';
 import VerifiedPropertyBadge from '@/components/property/VerifiedPropertyBadge';
 import design from '@/components/design/Brand.module.css';
 
@@ -30,7 +31,8 @@ export function PropertyHeader({ property }: { property: Property }) {
       </div>
       {property.pricing && (
         <p className={design.rentSummary}>
-          {formatCurrency(property.pricing.monthlyRent, property.pricing.currency)} <span>{sw ? 'kwa mwezi' : 'per month'}</span>
+          <HomePrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} /> <span>{sw ? 'kwa mwezi' : 'per month'}</span>
+          <ListedPrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} className="block text-sm font-normal text-ink-500 dark:text-gray-400" />
         </p>
       )}
     </header>

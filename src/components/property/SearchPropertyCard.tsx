@@ -4,7 +4,7 @@ import React, { useState, memo, useCallback } from 'react';
 import Link from 'next/link';
 import { ListingImage } from './ListingImage';
 import { PropertyCard as PropertyCardType } from '@/API';
-import { formatCurrency } from '@/lib/utils/common';
+import { HomePrice, ListedPrice } from '@/components/property/HomePrice';
 import { cn } from '@/lib/utils/common';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAuthPrompt } from '@/contexts/AuthPromptContext';
@@ -185,12 +185,13 @@ const SearchPropertyCard: React.FC<SearchPropertyCardProps> = memo(
           <div className="pt-3.5">
             <p className="flex items-baseline gap-1.5">
               <span className="text-lg font-bold tracking-tight tabular-nums text-ink-900 dark:text-white">
-                {formatCurrency(price, property.currency)}
+                <HomePrice amount={price} currency={property.currency} />
               </span>
               <span className="text-sm text-ink-500 dark:text-gray-400">
                 {priceLabel}
               </span>
             </p>
+            <ListedPrice amount={price} currency={property.currency} />
             <h3 className="mt-1 line-clamp-2 text-base font-medium leading-6 text-ink-900 underline-offset-4 group-hover:underline dark:text-white">
               {property.title}
             </h3>

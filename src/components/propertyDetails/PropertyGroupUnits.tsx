@@ -3,7 +3,7 @@
 import { ProxiedImg } from '@/components/property/ProxiedImg';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { formatCurrency } from '@/lib/utils/common';
+import { HomePrice } from '@/components/property/HomePrice';
 import Link from 'next/link';
 import { GraphQLClient } from '@/lib/graphql-client';
 import { getLongTermPropertyGroupUnits } from '@/graphql/queries';
@@ -86,8 +86,9 @@ export function PropertyGroupUnits({ groupId, currentPropertyId }: Props) {
                   {unit.unitLabel || unit.title}
                 </p>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                  {unit.pricing &&
-                    `${formatCurrency(unit.pricing.monthlyRent, unit.pricing.currency)} / ${sw ? 'mwezi' : 'month'}`}
+                  {unit.pricing && (
+                    <><HomePrice amount={unit.pricing.monthlyRent} currency={unit.pricing.currency} /> / {sw ? 'mwezi' : 'month'}</>
+                  )}
                   {unit.specifications?.bedrooms
                     ? ` · ${unit.specifications.bedrooms} ${sw ? 'vyumba' : 'bed'}`
                     : ''}

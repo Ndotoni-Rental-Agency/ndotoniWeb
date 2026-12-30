@@ -4,6 +4,7 @@ import './globals.css'
 import 'leaflet/dist/leaflet.css'
 import { LayoutWrapper } from '@/components/layout'
 import ClientProviders from '@/components/providers/ClientProviders'
+import { getDailyRates } from '@/lib/dailyRates'
 import ErrorBoundary from '@/components/ui/ErrorBoundary'
 import SiteAnalytics from '@/components/SiteAnalytics'
 
@@ -95,7 +96,7 @@ export const viewport: Viewport = {
 /**
  * ROOT LAYOUT
  */
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
@@ -142,7 +143,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <ErrorBoundary>
-          <ClientProviders>
+          <ClientProviders rates={await getDailyRates()}>
             <LayoutWrapper>{children}</LayoutWrapper>
           </ClientProviders>
         </ErrorBoundary>

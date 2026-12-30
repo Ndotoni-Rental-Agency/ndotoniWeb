@@ -69,14 +69,6 @@ export default function PropertyDetailClient({ initialProperty }: { initialPrope
 
   const coords = usePropertyCoordinates(property);
 
-  const formatPrice = (monthlyRent: number, currency: string = 'TZS') => {
-    return new Intl.NumberFormat('en-TZ', {
-      style: 'currency',
-      currency: currency,
-      minimumFractionDigits: 0,
-    }).format(monthlyRent);
-  };
-
   const images = property?.media?.images || [];
   const videos = property?.media?.videos || [];
 
@@ -456,7 +448,6 @@ export default function PropertyDetailClient({ initialProperty }: { initialPrope
             <div className="flex flex-col gap-5 lg:sticky lg:top-24">
               <DetailsSidebar
                 property={property}
-                formatPrice={formatPrice}
                 region={property.address?.region ?? ''}
                 district={property.address?.district ?? ''}
                 ward={property.address?.ward ?? ''}
@@ -520,7 +511,7 @@ export default function PropertyDetailClient({ initialProperty }: { initialPrope
                 currentPropertyId={property.propertyId}
               />
             )}
-            <PropertyPricing property={property} formatPrice={formatPrice} />
+            <PropertyPricing property={property} />
             <PropertyFeatures property={property} />
             <Amenities
               amenities={

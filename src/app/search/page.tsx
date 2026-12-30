@@ -1,5 +1,7 @@
 'use client';
 
+import { useRates } from '@/contexts/RatesContext';
+import { toShillings } from '@/lib/dailyRates';
 import design from '@/components/design/Brand.module.css';
 
 import {
@@ -164,15 +166,18 @@ function SearchPageContent() {
     );
   }, [properties, filters.ward]);
 
+  const rates = useRates();
   const hasBudget =
     filters.minPrice !== undefined || filters.maxPrice !== undefined;
-  const exactProperties = filteredProperties.filter(
-    (p) =>
-      !hasBudget ||
-      (p.currency === 'TZS' &&
-        (filters.minPrice === undefined || p.monthlyRent >= filters.minPrice) &&
-        (filters.maxPrice === undefined || p.monthlyRent <= filters.maxPrice)),
-  );
+  const exactProperties = filteredProperties.filter((p) => {
+    if (!hasBudget) return true;
+    const rent = toShillings(p.monthlyRent, p.currency, rates);
+    return (
+      rent !== null &&
+      (filters.minPrice === undefined || rent >= filters.minPrice) &&
+      (filters.maxPrice === undefined || rent <= filters.maxPrice)
+    );
+  });
   const suggestions = filteredProperties.filter(
     (p) => !exactProperties.includes(p),
   );

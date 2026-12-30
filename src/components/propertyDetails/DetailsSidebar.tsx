@@ -1,5 +1,6 @@
 'use client';
 
+import { HomePrice, ListedPrice } from '@/components/property/HomePrice';
 import design from '@/components/design/Brand.module.css';
 
 import { MessageCircle, ShieldCheck, X } from 'lucide-react';
@@ -16,7 +17,6 @@ import { COMPANY_INFO } from '@/config/company';
 
 type Props = {
   property: Property;
-  formatPrice: (n: number, c?: string) => string;
   onContactAgent: () => void;
   isInitializingChat: boolean;
   region: string;
@@ -38,7 +38,6 @@ function getSessionId(): string {
 
 export default function DetailsSidebar({
   property,
-  formatPrice,
   onContactAgent,
   isInitializingChat,
 }: Props) {
@@ -130,8 +129,9 @@ export default function DetailsSidebar({
         <div>
           {property.pricing && (
             <p className="mb-4 hidden border-b border-ink-200 pb-4 text-[26px] font-bold leading-tight tracking-tight tabular-nums text-ink-900 lg:block dark:border-gray-700 dark:text-white">
-              {formatPrice(property.pricing.monthlyRent, property.pricing.currency)}{' '}
+              <HomePrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} />{' '}
               <span className="text-base font-normal tracking-normal text-ink-500 dark:text-gray-400">{t('propertyDetails.perMonth')}</span>
+              <ListedPrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} className="block text-sm font-normal tracking-normal text-ink-500 dark:text-gray-400" />
             </p>
           )}
           <h2 className="text-lg font-semibold text-ink-900 dark:text-white">
@@ -229,10 +229,7 @@ export default function DetailsSidebar({
             {property?.pricing && (
               <p className="shrink-0">
                 <span className="block text-lg font-bold tabular-nums leading-tight text-ink-900 dark:text-white">
-                  {formatPrice(
-                    property.pricing.monthlyRent,
-                    property.pricing.currency,
-                  )}
+                  <HomePrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} />
                 </span>
                 <span className="text-xs text-ink-500 dark:text-gray-400">
                   {t('propertyDetails.perMonth')}

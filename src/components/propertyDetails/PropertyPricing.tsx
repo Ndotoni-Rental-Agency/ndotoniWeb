@@ -1,15 +1,15 @@
 'use client';
 
+import { HomePrice, ListedPrice } from '@/components/property/HomePrice';
 import React from 'react';
 import { Property } from '@/API';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 type Props = {
   property: Property;
-  formatPrice: (n: number, c?: string) => string;
 };
 
-export default function PropertyPricing({ property, formatPrice }: Props) {
+export default function PropertyPricing({ property }: Props) {
   const { t, language } = useLanguage();
   if (!property?.pricing) return null;
   const sw = language === 'sw';
@@ -27,10 +27,8 @@ export default function PropertyPricing({ property, formatPrice }: Props) {
             {t('propertyDetails.monthlyRent')}
           </dt>
           <dd className="font-semibold tabular-nums text-ink-900 dark:text-white">
-            {formatPrice(
-              property.pricing.monthlyRent,
-              property.pricing.currency,
-            )}
+            <HomePrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} />
+            <ListedPrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} className="block text-right text-sm font-normal text-ink-500 dark:text-gray-400" />
           </dd>
         </div>
         {property.monthlyStayId && (

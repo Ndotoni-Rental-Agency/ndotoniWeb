@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { PropertyCard as PropertyCardType } from '@/API';
 import { Heart, MapPin } from 'lucide-react';
-import { formatCurrency } from '@/lib/utils/common';
+import { HomePrice } from '@/components/property/HomePrice';
 import { useLanguage } from '@/contexts/LanguageContext';
 import VerifiedPropertyBadge from './VerifiedPropertyBadge';
 import { locationLine } from '@/lib/location/format';
@@ -100,7 +100,7 @@ export default function PropertyCard({
         {/* Price */}
         <p className="text-ink-900 dark:text-white text-sm pt-1">
           <span className="font-bold">
-            {formatCurrency(property.monthlyRent, property.currency)}
+            <HomePrice amount={property.monthlyRent} currency={property.currency} />
           </span>
           <span className="text-ink-400 dark:text-gray-500 font-normal"> / {label}</span>
         </p>
