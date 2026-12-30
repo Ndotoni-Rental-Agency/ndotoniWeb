@@ -48,28 +48,17 @@ export function HomeListings({ initialData = null }: { initialData?: PropertyCar
       className={styles.listings}
       aria-labelledby="home-listings-title"
     >
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div className={styles.sectionHead}>
         <div>
           <h2 id="home-listings-title" className={styles.sectionTitle}>
             {sw ? 'Pata nafasi yako.' : 'Find your place.'}
           </h2>
-          <p className="mt-2 text-sm text-ink-500 dark:text-gray-400">
+          <p className={styles.sectionDescription}>
             {sw
               ? 'Pata unayopenda, kisha uliza kuhusu kutembelea.'
               : 'Find a place you like, then ask about a viewing.'}
           </p>
         </div>
-        <Link
-          href="/search"
-          className="group/more inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-800 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-900 dark:bg-white dark:text-ink-900 dark:hover:bg-stone-200"
-        >
-          {sw ? 'Angalia nyumba zaidi' : 'Explore more homes'}
-          <ArrowRight
-            size={17}
-            strokeWidth={2.5}
-            className="transition-transform group-hover/more:translate-x-1"
-          />
-        </Link>
       </div>
       {loading ? (
         <div className={`search-property-grid ${styles.propertyGrid}`} role="status">
@@ -80,10 +69,10 @@ export function HomeListings({ initialData = null }: { initialData?: PropertyCar
             <div
               key={i}
               aria-hidden="true"
-              className="overflow-hidden rounded-2xl border border-stone-200 dark:border-gray-700"
+              className="overflow-hidden"
             >
-              <div className="aspect-[4/3] animate-pulse bg-stone-100 motion-reduce:animate-none dark:bg-gray-800" />
-              <div className="space-y-3 p-4">
+              <div className="aspect-[4/3] animate-pulse rounded-2xl bg-stone-100 motion-reduce:animate-none dark:bg-gray-800" />
+              <div className="space-y-3 pt-4">
                 <div className="h-4 w-2/3 rounded bg-stone-100 dark:bg-gray-800" />
                 <div className="h-4 w-1/2 rounded bg-stone-100 dark:bg-gray-800" />
               </div>
@@ -118,10 +107,9 @@ export function HomeListings({ initialData = null }: { initialData?: PropertyCar
             onFavoriteToggle={toggleFavorite}
             isFavorited={isFavorited}
             className={styles.propertyGrid}
-            stagger
           />
-          <div className="mt-8 flex justify-center">
-            <Link href="/search" className={styles.textLink}>
+          <div className="mt-10">
+            <Link href="/search" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-gray-300 px-5 text-base font-semibold text-ink-900 transition-colors hover:border-brand-700 hover:text-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 dark:border-gray-600 dark:text-white">
               {sw ? 'Angalia nyumba zote' : 'View all homes'} <ArrowRight size={17} />
             </Link>
           </div>

@@ -1,6 +1,5 @@
 'use client';
 
-import { MapPin } from 'lucide-react';
 import { Property } from '@/API';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { toTitleCase, formatCurrency } from '@/lib/utils/common';
@@ -16,25 +15,23 @@ export function PropertyHeader({ property }: { property: Property }) {
   return (
     <header className={design.propertyHeading}>
       <div className="min-w-0">
-        <div className={design.propertyMeta}>
-          <p className={design.eyebrow}>{property.monthlyStayId
-              ? sw ? 'YENYE SAMANI, KWA MWEZI' : 'FURNISHED MONTHLY STAY'
-              : sw ? 'MAKAZI YA MUDA MREFU' : 'LONG-TERM HOME'}</p>
-          {property.verified && <VerifiedPropertyBadge verified size="md" />}
-        </div>
         <h1 className={design.title}>{property.title}</h1>
         {(street || area) && (
           <p className={design.propertyLocation}>
-            <MapPin size={17} className="mt-0.5 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
             <span>{street && <span>{toTitleCase(street)}, </span>}{toTitleCase(area)}</span>
           </p>
         )}
+        <div className={design.propertyMeta}>
+          <p className="text-base text-ink-700 dark:text-gray-300">{property.monthlyStayId
+              ? sw ? 'Ina samani, kwa mwezi' : 'Furnished, by the month'
+              : sw ? 'Makazi ya muda mrefu' : 'Long-term home'}</p>
+          {property.verified && <VerifiedPropertyBadge verified size="md" />}
+        </div>
       </div>
       {property.pricing && (
-        <div className={design.rentSummary}>
-          <p>{property.monthlyStayId ? (sw ? 'Bei kwa mwezi' : 'Price per month') : sw ? 'Kodi ya kila mwezi' : 'Monthly rent'}</p>
-          <p>{formatCurrency(property.pricing.monthlyRent, property.pricing.currency)}</p>
-        </div>
+        <p className={design.rentSummary}>
+          {formatCurrency(property.pricing.monthlyRent, property.pricing.currency)} <span>{sw ? 'kwa mwezi' : 'per month'}</span>
+        </p>
       )}
     </header>
   );

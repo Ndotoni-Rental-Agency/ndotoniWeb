@@ -18,7 +18,7 @@ export default function PropertyNotFound() {
       </p>
       <Link
         href="/search"
-        className="mb-14 mt-8 inline-flex min-h-12 items-center rounded-full bg-brand-800 px-6 text-sm font-bold text-white hover:bg-brand-900"
+        className="mb-14 mt-8 inline-flex min-h-12 items-center rounded-xl bg-brand-700 px-6 text-base font-semibold text-white hover:bg-brand-800"
       >
         {sw ? 'Angalia nyumba zilizopo' : 'See available homes'}
       </Link>

@@ -11,7 +11,6 @@ import { NeedHelpBanner } from '@/components/home/NeedHelpBanner';
 import { HomeBrowse } from '@/components/home/HomeBrowse';
 import { WhyNdotoni } from '@/components/home/WhyNdotoni';
 import { ForLandlords } from '@/components/home/ForLandlords';
-import { Reveal } from '@/components/motion';
 import styles from '@/components/home/HomeDesign.module.css';
 
 // Define PropertyFilters interface here since it's frontend-specific
@@ -65,18 +64,10 @@ export default function Home({ listings }: { listings: ReactNode }) {
 
       <div className={styles.main}>
         {listings}
-        <Reveal>
-          <WhyNdotoni />
-        </Reveal>
-        <Reveal>
-          <HomeBrowse />
-        </Reveal>
-        <Reveal>
-          <NeedHelpBanner />
-        </Reveal>
-        <Reveal>
-          <ForLandlords />
-        </Reveal>
+        <HomeBrowse />
+        <WhyNdotoni />
+        <NeedHelpBanner />
+        <ForLandlords />
       </div>
     </div>
   );

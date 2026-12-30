@@ -11,7 +11,6 @@ export function ForLandlords() {
   return (
     <section className={styles.ownerSection} aria-labelledby="for-landlords-title">
       <div>
-        <p className={styles.eyebrow}>{sw ? 'KWA WENYE NYUMBA' : 'FOR PROPERTY OWNERS'}</p>
         <h2 id="for-landlords-title" className={styles.sectionTitle}>{sw ? 'Nyumba yako. Mwanzo wa mtu mwingine.' : 'Your property. Someone’s next chapter.'}</h2>
         <p>{sw ? 'Una nyumba ya kupangisha? Tangaza bure au tuandikie kuhusu nyumba yako na namna ya kuionyesha vizuri.' : 'Have a home to rent? List it for free, or talk to us about your property and how to present it at its best.'}</p>
         <div className={styles.ownerActions}>

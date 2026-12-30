@@ -111,7 +111,7 @@ export default function LocationLanding({
   };
 
   return (
-    <div className="bg-cream-100 min-h-screen">
+    <div className="bg-white min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
@@ -124,7 +124,7 @@ export default function LocationLanding({
                 {i === breadcrumbs.length - 1 ? (
                   <span className="text-ink-900 font-medium">{c.name}</span>
                 ) : (
-                  <Link href={c.href} className="hover:text-brand-600">
+                  <Link href={c.href} className="hover:text-brand-800">
                     {c.name}
                   </Link>
                 )}
@@ -138,14 +138,14 @@ export default function LocationLanding({
           <p className="mt-4 text-ink-700 leading-relaxed">{intro}</p>
         </header>
 
-        <dl className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
+        <dl className="mt-8 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-5 border-y border-ink-200 py-5 sm:grid-cols-4">
           <Stat label="Nyumba zilizopo" value={String(total)} />
           <Stat label="Bei kuanzia" value={stats.min ? formatTzs(stats.min) : '–'} />
           <Stat label="Bei ya kati" value={stats.median ? formatTzs(stats.median) : '–'} />
           <Stat label="Bei hadi" value={stats.max ? formatTzs(stats.max) : '–'} />
         </dl>
         {stats.tzsCount > 0 && (
-          <p className="mt-2 text-xs text-ink-500">
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-500">
             Kodi ya mwezi kwa shilingi kulingana na nyumba {stats.tzsCount} zilizotangazwa sasa. "Kuanzia" na "hadi" zinaonyesha bei ambazo nyumba nyingi (80%) ziko ndani yake, si bei za chini au za juu kabisa.
           </p>
         )}
@@ -155,7 +155,7 @@ export default function LocationLanding({
             <h2 id="listings-heading" className="text-xl sm:text-2xl font-semibold text-ink-900">
               {listingsHeading ?? `Nyumba za kupanga ${placeName}`}
             </h2>
-            <Link href={searchHref} className="text-sm font-medium text-brand-600 hover:underline whitespace-nowrap">
+            <Link href={searchHref} className="text-sm font-medium text-brand-800 hover:underline whitespace-nowrap">
               Tazama zote →
             </Link>
           </div>
@@ -164,7 +164,7 @@ export default function LocationLanding({
             <div className="mt-6 text-center">
               <Link
                 href={searchHref}
-                className="inline-block rounded-full bg-brand-600 text-white px-6 py-3 text-sm font-semibold hover:bg-brand-700"
+                className="inline-block rounded-xl bg-brand-700 px-6 py-3 text-base font-semibold text-white hover:bg-brand-800"
               >
                 Tazama nyumba zote {total}
               </Link>
@@ -182,7 +182,7 @@ export default function LocationLanding({
                 <li key={a.slug}>
                   <Link
                     href={areaHref(a.slug)}
-                    className="inline-block rounded-full border border-ink-200 bg-white px-4 py-2 text-sm text-ink-700 hover:border-brand-500 hover:text-brand-600"
+                    className="inline-block rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-sm text-ink-700 hover:border-brand-500 hover:text-brand-800"
                   >
                     {a.name} <span className="text-ink-400">({a.count})</span>
                   </Link>
@@ -201,7 +201,7 @@ export default function LocationLanding({
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="inline-block rounded-full border border-ink-200 bg-white px-4 py-2 text-sm text-ink-700 hover:border-brand-500 hover:text-brand-600"
+                      className="inline-block rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-sm text-ink-700 hover:border-brand-500 hover:text-brand-800"
                     >
                       {item.label}
                       {typeof item.count === 'number' && <span className="text-ink-400"> ({item.count})</span>}
@@ -244,14 +244,14 @@ export default function LocationLanding({
           <div className="rounded-xl bg-white border border-ink-200 p-5">
             <h2 className="font-semibold text-ink-900">Hukuoni unachotafuta?</h2>
             <p className="mt-1 text-sm text-ink-700">Tuambie bajeti na eneo lako, tutakutafutia nyumba.</p>
-            <Link href={searchHref} className="mt-3 inline-block text-sm font-medium text-brand-600 hover:underline">
+            <Link href={searchHref} className="mt-3 inline-block text-sm font-medium text-brand-800 hover:underline">
               Tafuta nyumba →
             </Link>
           </div>
           <div className="rounded-xl bg-white border border-ink-200 p-5">
             <h2 className="font-semibold text-ink-900">Una nyumba ya kupangisha?</h2>
             <p className="mt-1 text-sm text-ink-700">Tangaza nyumba yako kwenye Ndotoni na upate wapangaji haraka.</p>
-            <Link href="/landlord" className="mt-3 inline-block text-sm font-medium text-brand-600 hover:underline">
+            <Link href="/landlord" className="mt-3 inline-block text-sm font-medium text-brand-800 hover:underline">
               Kwa wamiliki →
             </Link>
           </div>
@@ -273,8 +273,8 @@ export default function LocationLanding({
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-white border border-ink-200 p-3">
-      <dt className="text-xs text-ink-500">{label}</dt>
+    <div>
+      <dt className="text-sm text-ink-500">{label}</dt>
       <dd className="mt-1 text-base sm:text-lg font-semibold text-ink-900">{value}</dd>
     </div>
   );

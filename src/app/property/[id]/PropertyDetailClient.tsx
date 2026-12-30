@@ -163,7 +163,7 @@ export default function PropertyDetailClient({ initialProperty }: { initialPrope
 
   if (loading) {
     return (
-      <div className="py-12 bg-cream-100 dark:bg-gray-900 transition-colors">
+      <div className="py-12 bg-white dark:bg-gray-900 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="animate-pulse">
             <div className="h-8 bg-stone-200 dark:bg-gray-700 rounded w-1/4 mb-8"></div>
@@ -199,7 +199,7 @@ export default function PropertyDetailClient({ initialProperty }: { initialPrope
   if (error && !property) {
     const isMaxRetriesReached = retryCount >= maxRetries;
     return (
-      <div className="py-12 bg-cream-100 dark:bg-gray-900 transition-colors">
+      <div className="py-12 bg-white dark:bg-gray-900 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
@@ -328,7 +328,7 @@ export default function PropertyDetailClient({ initialProperty }: { initialPrope
 
   if (!property) {
     return (
-      <div className="min-h-screen bg-cream-100 dark:bg-gray-900 transition-colors flex items-center justify-center py-12">
+      <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors flex items-center justify-center py-12">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="flex justify-center mb-6">
@@ -449,7 +449,6 @@ export default function PropertyDetailClient({ initialProperty }: { initialPrope
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
               title={property.title}
-              className="rounded-2xl border border-stone-200/70 shadow-none sm:rounded-3xl dark:border-gray-700"
             />
           </div>
 
@@ -539,7 +538,7 @@ export default function PropertyDetailClient({ initialProperty }: { initialPrope
                 {relatedData.landlordProperties.length > 0 && (
                   <Reveal as="section" className="border-t border-stone-200 dark:border-gray-700 pt-10">
                     <div className="mb-6">
-                      <h2 className="font-poster text-2xl font-extrabold tracking-[-0.02em] text-ink-900 sm:text-4xl dark:text-white">
+                      <h2 className="text-2xl font-bold tracking-[-0.025em] text-ink-900 dark:text-white">
                         {t('propertyDetails.moreFrom')}{' '}
                         {property.landlord?.firstName ||
                           t('propertyDetails.thisLandlord')}
@@ -559,7 +558,7 @@ export default function PropertyDetailClient({ initialProperty }: { initialPrope
                 {relatedData.similarLocationProperties.length > 0 && (
                   <Reveal as="section" className="border-t border-stone-200 dark:border-gray-700 pt-10">
                     <div className="mb-6">
-                      <h2 className="font-poster text-2xl font-extrabold tracking-[-0.02em] text-ink-900 sm:text-4xl dark:text-white">
+                      <h2 className="text-2xl font-bold tracking-[-0.025em] text-ink-900 dark:text-white">
                         {t('propertyDetails.similarPropertiesIn')}{' '}
                         {property.address?.district || property.address?.region}
                       </h2>
@@ -578,7 +577,7 @@ export default function PropertyDetailClient({ initialProperty }: { initialPrope
                 {relatedData.similarPriceProperties.length > 0 && (
                   <Reveal as="section" className="border-t border-stone-200 dark:border-gray-700 pt-10">
                     <div className="mb-6">
-                      <h2 className="font-poster text-2xl font-extrabold tracking-[-0.02em] text-ink-900 sm:text-4xl dark:text-white">
+                      <h2 className="text-2xl font-bold tracking-[-0.025em] text-ink-900 dark:text-white">
                         {sw ? 'Bei inayofanana' : 'Similar price in'}{' '}
                         {property.address?.district || property.address?.region}
                       </h2>

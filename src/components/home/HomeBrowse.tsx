@@ -1,7 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { ArrowUpRight, Home, Building2, KeyRound, LayoutGrid } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import styles from './HomeDesign.module.css';
 interface Area {
@@ -70,7 +69,6 @@ interface HomeType {
   labelSw: string;
   hintEn?: string;
   hintSw?: string;
-  icon: LucideIcon;
   href: string;
 }
 
@@ -79,28 +77,24 @@ const homeTypes: HomeType[] = [
     id: 'rooms',
     labelEn: 'Single rooms',
     labelSw: 'Vyumba',
-    icon: KeyRound,
     href: '/search?region=DAR ES SALAAM&propertyType=ROOM',
   },
   {
     id: 'houses',
     labelEn: 'Houses',
     labelSw: 'Nyumba',
-    icon: Home,
     href: '/search?region=DAR ES SALAAM&propertyType=HOUSE',
   },
   {
     id: 'apartments',
     labelEn: 'Apartments',
     labelSw: 'Ghorofa',
-    icon: Building2,
     href: '/search?region=DAR ES SALAAM&propertyType=APARTMENT',
   },
   {
     id: 'studios',
     labelEn: 'Studios',
     labelSw: 'Studio',
-    icon: LayoutGrid,
     href: '/search?region=DAR ES SALAAM&propertyType=STUDIO',
   },
 
@@ -112,13 +106,13 @@ export function HomeBrowse() {
   return (
     <section className={styles.browse} aria-labelledby="home-browse-title">
       <div className={styles.sectionHead}>
-        <div><p className={styles.eyebrow}>{sw ? 'MAENEO YA DAR ES SALAAM' : 'EXPLORE DAR ES SALAAM'}</p><h2 id="home-browse-title" className={styles.sectionTitle}>{sw ? 'Maisha yako, eneo lako.' : 'Find your kind of neighbourhood.'}</h2></div>
+        <h2 id="home-browse-title" className={styles.sectionTitle}>{sw ? 'Maisha yako, eneo lako.' : 'Find your kind of neighbourhood.'}</h2>
         <p className={styles.sectionDescription}>{sw ? 'Karibu na kazi, familia au sehemu unazopenda. Anza na eneo linalokufaa.' : 'Closer to work, family, or your favourite corner of the city. Start with the area that suits your everyday.'}</p>
       </div>
       <ul className={styles.areaGrid}>
-        {areas.map((area) => <li key={area.id}><Link href={area.href} className={styles.areaLink}><span><span className={styles.areaName}>{sw ? area.nameSw : area.nameEn}</span></span><ArrowUpRight size={17} aria-hidden="true" /></Link></li>)}
+        {areas.map((area) => <li key={area.id}><Link href={area.href} className={styles.areaLink}><span><span className={styles.areaName}>{sw ? area.nameSw : area.nameEn}</span></span><ChevronRight size={18} aria-hidden="true" /></Link></li>)}
       </ul>
-      <ul className={styles.typeLinks}>{homeTypes.map(type => { const Icon = type.icon; return <li key={type.id}><Link href={type.href}><Icon size={15} aria-hidden="true" />{sw ? type.labelSw : type.labelEn}</Link></li>; })}</ul>
+      <ul className={styles.typeLinks}>{homeTypes.map(type => <li key={type.id}><Link href={type.href}>{sw ? type.labelSw : type.labelEn}</Link></li>)}</ul>
     </section>
   );
 }

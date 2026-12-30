@@ -3,18 +3,13 @@
 import React, { useState, memo, useCallback } from 'react';
 import Link from 'next/link';
 import { ListingImage } from './ListingImage';
-import { useRouter } from 'next/navigation';
 import { PropertyCard as PropertyCardType } from '@/API';
 import { formatCurrency } from '@/lib/utils/common';
 import { cn } from '@/lib/utils/common';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAuthPrompt } from '@/contexts/AuthPromptContext';
-import { useChat } from '@/contexts/ChatContext';
-import { logger } from '@/lib/utils/logger';
-import { featureFlags } from '@/config/features';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Heart, MessageCircle, Play, MapPin, ArrowUpRight } from 'lucide-react';
-import VerifiedPropertyBadge from './VerifiedPropertyBadge';
+import { Heart, Play, ShieldCheck } from 'lucide-react';
 import { locationLine } from '@/lib/location/format';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
@@ -41,11 +36,8 @@ const SearchPropertyCard: React.FC<SearchPropertyCardProps> = memo(
     enterDelay = 0,
   }) => {
     const { t, language } = useLanguage();
-    const router = useRouter();
-    const [isInitializingChat, setIsInitializingChat] = useState(false);
     const { isAuthenticated } = useAuth();
     const { requireAuth } = useAuthPrompt();
-    const { initializeChat } = useChat();
     const reducedMotion = useReducedMotion();
     // Pop the heart once when it flips to favorited (not on initial render).
     const [heartPop, setHeartPop] = useState(false);
@@ -84,44 +76,6 @@ const SearchPropertyCard: React.FC<SearchPropertyCardProps> = memo(
       [isAuthenticated, onFavoriteToggle, property.propertyId, requireAuth],
     );
 
-    const handleChatClick = useCallback(
-      async (e: React.MouseEvent) => {
-        e.preventDefault();
-        e.stopPropagation();
-        if (!isAuthenticated) {
-          requireAuth({
-            action: { type: 'chat', propertyId: property.propertyId },
-          });
-          return;
-        }
-        if (isInitializingChat) return;
-        try {
-          setIsInitializingChat(true);
-          const chatData = await initializeChat(property.propertyId);
-          const params = new URLSearchParams({
-            conversationId: chatData.conversationId,
-            propertyId: property.propertyId,
-            propertyTitle: chatData.propertyTitle,
-            landlordName: chatData.landlordName,
-            newPropertyInquiry: 'true',
-          });
-          router.push(`/chat?${params.toString()}`);
-        } catch (error) {
-          logger.error('Error initializing chat:', error);
-        } finally {
-          setIsInitializingChat(false);
-        }
-      },
-      [
-        isAuthenticated,
-        property.propertyId,
-        isInitializingChat,
-        initializeChat,
-        router,
-        requireAuth,
-      ],
-    );
-
     const isVideoThumbnail =
       property.thumbnail &&
       (property.thumbnail.includes('/video/') ||
@@ -140,17 +94,16 @@ const SearchPropertyCard: React.FC<SearchPropertyCardProps> = memo(
       >
         <Link
           href={propertyLink}
-          className="flex h-full flex-col rounded-2xl bg-white dark:bg-gray-800 border border-stone-200/80 dark:border-gray-700 overflow-hidden transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-brand-300 hover:shadow-[0_16px_40px_-16px_rgba(17,24,39,0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600 motion-reduce:hover:translate-y-0"
+          className="block h-full rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700"
         >
           {/* Image — 4:3 aspect, full width */}
-          <div className="relative w-full shrink-0 aspect-[4/3] overflow-hidden bg-stone-100 dark:bg-gray-700">
+          <div className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl bg-ink-100 dark:bg-gray-700">
             {property.thumbnail && !isVideoThumbnail ? (
               <ListingImage
                 src={property.thumbnail}
                 alt={property.title}
                 priority={priority}
                 sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
-                imageClassName="group-hover:scale-105"
                 fallback={
                   <div className="w-full h-full flex items-center justify-center">
                     <svg
@@ -196,39 +149,7 @@ const SearchPropertyCard: React.FC<SearchPropertyCardProps> = memo(
               </div>
             )}
 
-            {isVerified && (
-              <div className="absolute top-3 left-3 z-10">
-                <VerifiedPropertyBadge verified={isVerified} size="sm" />
-              </div>
-            )}
-
-            {property.monthlyStayId && (
-              <span className="absolute bottom-3 left-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-ink-900 shadow-sm dark:bg-gray-900/90 dark:text-white">
-                {language === 'sw' ? 'Ina samani · kwa mwezi' : 'Furnished · monthly'}
-              </span>
-            )}
-
-            {/* Top overlay: favorite + chat */}
-            <div className="absolute top-3 right-3 flex items-center gap-2">
-              {featureFlags.enableInAppChat && (
-                <button
-                  onClick={handleChatClick}
-                  disabled={isInitializingChat}
-                  aria-label={t('properties.messageAboutProperty')}
-                  title={t('properties.messageAboutProperty')}
-                  type="button"
-                  className="w-11 h-11 rounded-full bg-white/90 dark:bg-gray-900/80 backdrop-blur-sm flex items-center justify-center shadow-sm hover:scale-110 transition-transform disabled:opacity-50"
-                >
-                  {isInitializingChat ? (
-                    <div className="w-3.5 h-3.5 border-2 border-stone-300 border-t-clay-500 rounded-full animate-spin" />
-                  ) : (
-                    <MessageCircle
-                      className="w-4 h-4 text-ink-700 dark:text-gray-200"
-                      strokeWidth={1.75}
-                    />
-                  )}
-                </button>
-              )}
+            <div className="absolute right-2 top-2">
               {showFavorite && (
                 <button
                   onClick={handleFavoriteClick}
@@ -244,11 +165,11 @@ const SearchPropertyCard: React.FC<SearchPropertyCardProps> = memo(
                       : t('properties.addToFavorites')
                   }
                   type="button"
-                  className="w-11 h-11 rounded-full bg-white/90 dark:bg-gray-900/80 backdrop-blur-sm flex items-center justify-center shadow-sm hover:scale-110 transition-transform"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-white/95 transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-700 dark:bg-gray-900/90"
                 >
                   <Heart
                     className={cn(
-                      'w-4 h-4 transition-colors',
+                      'h-5 w-5 transition-colors',
                       heartPop && 'animate-heart-pop',
                       isFavorited
                         ? 'text-brand-600 fill-brand-600'
@@ -261,31 +182,36 @@ const SearchPropertyCard: React.FC<SearchPropertyCardProps> = memo(
             </div>
           </div>
 
-          <div className="flex flex-1 flex-col p-5">
-            <div className="mb-3 flex items-baseline gap-1.5">
-              <span className="text-xl font-bold tracking-tight tabular-nums text-ink-900 dark:text-white">
+          <div className="pt-3.5">
+            <p className="flex items-baseline gap-1.5">
+              <span className="text-lg font-bold tracking-tight tabular-nums text-ink-900 dark:text-white">
                 {formatCurrency(price, property.currency)}
               </span>
               <span className="text-sm text-ink-500 dark:text-gray-400">
                 {priceLabel}
               </span>
-            </div>
-            <h3 className="min-h-12 line-clamp-2 text-base font-semibold leading-6 text-ink-900 dark:text-white">
+            </p>
+            <h3 className="mt-1 line-clamp-2 text-base font-medium leading-6 text-ink-900 underline-offset-4 group-hover:underline dark:text-white">
               {property.title}
             </h3>
-            <p className="mt-2 flex min-h-10 items-start gap-1.5 text-sm text-ink-500 dark:text-gray-400">
-              <MapPin className="mt-0.5 shrink-0" size={15} aria-hidden="true" />
-              <span className="line-clamp-2">{locationLine(property)}</span>
+            <p className="mt-1 line-clamp-1 text-sm leading-6 text-ink-500 dark:text-gray-400">
+              {locationLine(property)}
             </p>
-            <div className="mt-auto flex items-center justify-between pt-3">
-              <p className="text-sm text-ink-500 dark:text-gray-400">
-                {typeLabel}
-                {bedrooms && bedrooms > 0
-                  ? ` · ${bedrooms} ${t(bedrooms === 1 ? 'properties.bed' : 'properties.beds')}`
-                  : ''}
+            <p className="text-sm leading-6 text-ink-500 dark:text-gray-400">
+              {[
+                typeLabel,
+                bedrooms && bedrooms > 0
+                  ? `${bedrooms} ${t(bedrooms === 1 ? 'properties.bed' : 'properties.beds')}`
+                  : '',
+                property.monthlyStayId ? (language === 'sw' ? 'Ina samani' : 'Furnished') : '',
+              ].filter(Boolean).join(' · ')}
+            </p>
+            {isVerified && (
+              <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-brand-800 dark:text-brand-300">
+                <ShieldCheck size={16} aria-hidden="true" />
+                {t('propertyDetails.verifiedProperty')}
               </p>
-              <ArrowUpRight size={19} aria-hidden="true" className="shrink-0 text-brand-700 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none dark:text-brand-300" />
-            </div>
+            )}
           </div>
         </Link>
       </div>

@@ -34,28 +34,28 @@ export default function Header({ isHidden = false }: { isHidden?: boolean }) {
 
   return (
     <header className={`sticky top-0 z-50 border-b border-stone-200 bg-white transition-transform duration-200 motion-reduce:transition-none dark:border-gray-800 dark:bg-gray-900 ${isHidden ? '-translate-y-full' : 'translate-y-0'}`}>
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[72px] lg:px-8">
         <Link href="/" aria-label={sw ? 'Ndotoni — Nyumbani' : 'Ndotoni — Home'} className="inline-flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700">
-          <Image src="/images/logo-light-mode.png" alt="" width={38} height={38} priority className="dark:hidden" />
-          <Image src="/images/logo-dark-mode.png" alt="" width={38} height={38} priority className="hidden dark:block" />
-          <span className="text-[29px] font-bold leading-none tracking-[-0.055em] text-brand-900 dark:text-white">ndotoni<span className="text-brand-500">.</span></span>
+          <Image src="/images/logo-light-mode.png" alt="" width={34} height={34} priority className="dark:hidden" />
+          <Image src="/images/logo-dark-mode.png" alt="" width={34} height={34} priority className="hidden dark:block" />
+          <span className="text-[26px] font-bold leading-none tracking-[-0.055em] text-brand-900 dark:text-white">ndotoni<span className="text-brand-500">.</span></span>
         </Link>
 
         <nav aria-label={sw ? 'Urambazaji mkuu' : 'Main navigation'} className="hidden h-full items-center gap-6 xl:gap-8 lg:flex">
           {navigation.map(item => <Link key={item.href} href={item.href} aria-current={active(item.href) ? 'page' : undefined}
-            className={`relative inline-flex h-full items-center whitespace-nowrap text-sm font-semibold transition-colors hover:text-brand-800 focus-visible:outline-brand-700 dark:hover:text-brand-300 ${active(item.href) ? 'text-brand-900 after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-t-full after:bg-brand-700 dark:text-brand-200' : 'text-ink-500 dark:text-gray-300'}`}>
+            className={`relative inline-flex h-full items-center whitespace-nowrap text-[15px] font-medium transition-colors hover:text-brand-800 focus-visible:outline-brand-700 dark:hover:text-brand-300 ${active(item.href) ? 'text-brand-900 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-brand-700 dark:text-brand-200' : 'text-ink-700 dark:text-gray-300'}`}>
             {item.label}
           </Link>)}
         </nav>
 
         <div className="flex items-center gap-2 lg:gap-3">
-          {!pathname.startsWith('/host') && <Link href={listingHref} className="hidden min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-brand-800 px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 lg:inline-flex">{listingLabel}</Link>}
+          {!pathname.startsWith('/host') && <Link href={listingHref} className="hidden min-h-11 items-center justify-center whitespace-nowrap rounded-xl border border-gray-300 px-4 text-[15px] font-semibold text-ink-900 transition-colors hover:border-brand-700 hover:text-brand-800 dark:border-gray-600 dark:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 lg:inline-flex">{listingLabel}</Link>}
           <button onClick={() => setLanguage(sw ? 'en' : 'sw')} aria-label={sw ? 'Switch to English' : 'Badili kwa Kiswahili'}
             className="hidden h-11 items-center gap-1.5 rounded-full px-2 text-ink-500 hover:bg-stone-50 focus-visible:outline-brand-700 dark:text-gray-300 dark:hover:bg-gray-800 lg:inline-flex">
             <Globe size={18} aria-hidden="true" /><span className="text-xs font-semibold uppercase">{language}</span>
           </button>
           <Menu as="div" className="relative">
-            <MenuButton aria-label={sw ? 'Menyu na akaunti' : 'Menu and account'} className="relative flex h-11 items-center gap-2 rounded-full border border-stone-200 px-3 text-ink-700 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800">
+            <MenuButton aria-label={sw ? 'Menyu na akaunti' : 'Menu and account'} className="relative flex h-11 items-center gap-2 rounded-xl border border-gray-300 px-3 text-ink-700 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800">
               <MenuIcon size={21} strokeWidth={1.75} className="lg:hidden" aria-hidden="true" />
               {isAuthenticated && user ? <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-900">{(user.firstName || '?').charAt(0)}{user.lastName?.charAt(0)}</span> : <UserRound size={20} className="hidden lg:block" aria-hidden="true" />}
               <span className="hidden text-sm font-semibold lg:inline">{sw ? 'Akaunti' : 'Account'}</span>

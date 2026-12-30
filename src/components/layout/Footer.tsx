@@ -1,6 +1,5 @@
 'use client';
 
-import { KangaBand } from '@/components/ui/KangaBand';
 import { useMemo } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -15,14 +14,8 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-white dark:bg-gray-900 transition-colors">
-      <div
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
-        aria-hidden="true"
-      >
-        <KangaBand variant="thin" className="w-28" />
-      </div>
       {/* Footer content */}
-      <div className="border-t border-stone-100 dark:border-gray-800">
+      <div className="border-t border-ink-200 dark:border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 sm:gap-x-10 lg:gap-x-12">
             {/* Brand column */}
@@ -34,7 +27,7 @@ export default function Footer() {
                 height={44}
                 className="object-contain mb-3"
               />
-              <p className="text-xs sm:text-sm text-ink-500 dark:text-gray-400 leading-relaxed max-w-xs">
+              <p className="text-sm text-ink-500 dark:text-gray-400 leading-relaxed max-w-xs">
                 {t('hero.subtitle')}
               </p>
               <div className="mt-4">
@@ -48,8 +41,8 @@ export default function Footer() {
           </div>
 
           {/* Bottom */}
-          <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-stone-100 dark:border-gray-800">
-            <p className="text-xs sm:text-sm text-ink-400 dark:text-gray-500 text-center">
+          <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-ink-200 dark:border-gray-800">
+            <p className="text-sm text-ink-500 dark:text-gray-400">
               {t('footer.copyright')}
             </p>
           </div>

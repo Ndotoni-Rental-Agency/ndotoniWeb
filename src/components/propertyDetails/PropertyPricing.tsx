@@ -21,8 +21,8 @@ export default function PropertyPricing({ property, formatPrice }: Props) {
         {t('propertyDetails.pricingDetails')}
       </h2>
 
-      <dl className="divide-y divide-stone-200 rounded-2xl bg-stone-50 px-5 py-2 sm:px-7 dark:divide-gray-700 dark:bg-gray-800">
-        <div className="flex items-center justify-between gap-4 py-5">
+      <dl className="divide-y divide-ink-200 border-y border-ink-200 dark:divide-gray-700 dark:border-gray-700">
+        <div className="flex items-center justify-between gap-4 py-3.5">
           <dt className="text-ink-500 dark:text-gray-400">
             {t('propertyDetails.monthlyRent')}
           </dt>
@@ -34,7 +34,7 @@ export default function PropertyPricing({ property, formatPrice }: Props) {
           </dd>
         </div>
         {property.monthlyStayId && (
-          <div className="flex items-center justify-between gap-4 py-5">
+          <div className="flex items-center justify-between gap-4 py-3.5">
             <dt className="text-ink-500 dark:text-gray-400">
               {sw ? 'Umeme, maji na intaneti' : 'Electricity, water and internet'}
             </dt>

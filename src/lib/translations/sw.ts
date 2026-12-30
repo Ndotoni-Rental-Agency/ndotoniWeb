@@ -269,8 +269,8 @@ export const sw = {
     bedrooms: "Vyumba vya kulala",
     bathrooms: "Bafu",
     squareMeters: "Mita za mraba",
-    furnished: "Imejengwa",
-    unfurnished: "Haijajengwa",
+    furnished: "Ina samani",
+    unfurnished: "Haina samani",
     parkingSpaces: "Nafasi za maegesho",
     floors: "Sakafu",
 
@@ -521,7 +521,7 @@ export const sw = {
         floors: "Sakafu",
         parkingSpaces: "Maeneo ya maegesho",
         
-        furnished: "Imejengwa",
+        furnished: "Ina samani",
         furnishedYes: "Ndio, imejengwa kabisa",
         furnishedNo: "Hapana, haijajengwa",
         

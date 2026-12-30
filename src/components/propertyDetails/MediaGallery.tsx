@@ -119,13 +119,13 @@ export default function MediaGallery({
   return (
     <>
       <div
-        className={`bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm ${className ?? ''}`}
+        className={className}
       >
         {hasMedia ? (
           <>
             {/* Hero media */}
             <div
-              className="relative aspect-[4/3] sm:aspect-[16/10] bg-gray-100 dark:bg-gray-900 group touch-pan-y"
+              className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/10] bg-gray-100 dark:bg-gray-900 group touch-pan-y"
               onTouchStart={onTouchStart}
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
@@ -239,9 +239,6 @@ export default function MediaGallery({
                 </div>
               )}
 
-              {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
-
               {/* Navigation */}
               {mediaItems.length > 1 && (
                 <>
@@ -258,7 +255,7 @@ export default function MediaGallery({
                   )}
 
                   {/* Counter */}
-                  <div className="absolute bottom-4 right-4 bg-black/60 backdrop-blur text-white px-3 py-1 rounded-full text-xs font-medium">
+                  <div className="absolute bottom-4 right-4 bg-black/70 text-white px-3 py-1 rounded-lg text-sm font-medium">
                     {selectedIndex + 1} / {mediaItems.length}
                   </div>
                 </>
@@ -267,7 +264,7 @@ export default function MediaGallery({
 
             {/* Thumbnails */}
             {mediaItems.length > 1 && (
-              <div className="bg-cream-100 p-4 dark:bg-gray-800">
+              <div className="pt-2">
                 <div className="flex gap-3 overflow-x-auto scrollbar-hide py-1 px-1">
                   {mediaItems.map((media, index) => (
                     <button
@@ -278,7 +275,7 @@ export default function MediaGallery({
                       aria-pressed={selectedIndex === index}
                       className={`relative h-20 w-28 flex-shrink-0 rounded-lg overflow-hidden transition ${
                         selectedIndex === index
-                          ? 'ring-2 ring-brand-700 ring-offset-2 dark:ring-offset-gray-800'
+                          ? 'ring-2 ring-brand-700 ring-offset-2 dark:ring-offset-gray-900'
                           : 'opacity-80 hover:opacity-100'
                       }`}
                     >
@@ -346,7 +343,7 @@ function NavButton({
       } top-1/2 -translate-y-1/2 z-10
       bg-white/90 dark:bg-gray-800/90
       text-gray-800 dark:text-white
-      min-h-11 min-w-11 flex items-center justify-center rounded-full shadow-md
+      min-h-11 min-w-11 flex items-center justify-center rounded-full
       opacity-100
       transition`}
     >
@@ -393,7 +390,7 @@ function ChevronRight() {
 
 function EmptyState() {
   return (
-    <div className="aspect-[4/3] flex items-center justify-center bg-gray-200 dark:bg-gray-700">
+    <div className="aspect-[4/3] rounded-2xl flex items-center justify-center bg-gray-200 dark:bg-gray-700">
       <svg
         className="w-16 h-16 text-gray-400 dark:text-gray-500"
         fill="none"

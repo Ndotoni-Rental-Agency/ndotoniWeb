@@ -658,7 +658,7 @@
     @apply border-t border-stone-200 pt-8 dark:border-gray-700;
   }
   .property-detail-sections > section h2 {
-    @apply font-poster text-2xl font-bold tracking-tight sm:text-3xl;
+    @apply text-xl font-bold tracking-tight sm:text-2xl;
   }
 }
 

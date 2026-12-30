@@ -99,7 +99,7 @@ export default function DetailsSidebar({
       <Dialog open={showLandlordNotice} onClose={() => setShowLandlordNotice(false)} className="fixed inset-0 z-[80]">
         <div className="fixed inset-0 bg-ink-900/40 backdrop-blur-sm" aria-hidden="true" />
         <div className="fixed inset-0 flex items-center justify-center overflow-y-auto p-4">
-          <Dialog.Panel className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-xl dark:bg-gray-900 sm:p-8">
+          <Dialog.Panel className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:bg-gray-900 sm:p-8">
             <button type="button" onClick={() => setShowLandlordNotice(false)} aria-label={sw ? 'Funga' : 'Close'}
               className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full text-ink-500 hover:bg-stone-100 dark:hover:bg-gray-800">
               <X size={20} />
@@ -115,11 +115,11 @@ export default function DetailsSidebar({
             </Dialog.Description>
             <div className="mt-6 space-y-3">
               <a href={teamChatUrl} target="_blank" rel="noopener noreferrer" onClick={() => setShowLandlordNotice(false)}
-                className="flex min-h-12 w-full items-center justify-center rounded-full bg-brand-700 px-4 text-sm font-bold text-white hover:bg-brand-800">
+                className="flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-700 px-4 text-sm font-bold text-white hover:bg-brand-800">
                 {sw ? 'Zungumza na Ndotoni kwanza' : 'Talk to Ndotoni first'}
               </a>
               <button type="button" onClick={handleWhatsAppContact}
-                className="min-h-12 w-full rounded-full border border-stone-300 px-4 text-sm font-semibold text-ink-900 hover:bg-stone-50 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800">
+                className="min-h-12 w-full rounded-xl border border-gray-300 px-4 text-sm font-semibold text-ink-900 hover:bg-stone-50 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800">
                 {sw ? 'Endelea kwa mwenye nyumba' : 'Continue to landlord'}
               </button>
             </div>
@@ -128,13 +128,16 @@ export default function DetailsSidebar({
       </Dialog>
       <div className={`${design.contactPanel} space-y-5`}>
         <div>
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-300">
-            {sw ? 'HATUA INAYOFUATA' : 'YOUR NEXT STEP'}
-          </p>
-          <h2 className="font-poster text-2xl font-bold tracking-tight text-ink-900 dark:text-white">
+          {property.pricing && (
+            <p className="mb-4 hidden border-b border-ink-200 pb-4 text-[26px] font-bold leading-tight tracking-tight tabular-nums text-ink-900 lg:block dark:border-gray-700 dark:text-white">
+              {formatPrice(property.pricing.monthlyRent, property.pricing.currency)}{' '}
+              <span className="text-base font-normal tracking-normal text-ink-500 dark:text-gray-400">{t('propertyDetails.perMonth')}</span>
+            </p>
+          )}
+          <h2 className="text-lg font-semibold text-ink-900 dark:text-white">
             {sw ? 'Panga kutembelea' : 'Come see the home'}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-ink-500 dark:text-gray-300">
+          <p className="mt-1 text-base leading-relaxed text-ink-700 dark:text-gray-300">
             {sw
               ? 'Uliza kama bado ipo na panga muda wa kuiona.'
               : 'Ask about availability and arrange a time to view it.'}
@@ -161,7 +164,7 @@ export default function DetailsSidebar({
         {/* Contact Actions */}
         <div className="space-y-3">
           <a href={teamChatUrl} target="_blank" rel="noopener noreferrer"
-            className="flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-brand-700 px-5 text-base font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900">
+            className="flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-brand-700 px-5 text-base font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-900">
             <MessageCircle size={21} aria-hidden="true" />
             {sw ? 'Uliza kuhusu nyumba hii' : 'Enquire about this property'}
             <span className="text-xs font-normal opacity-80">WhatsApp</span>
@@ -170,7 +173,7 @@ export default function DetailsSidebar({
             <button
               type="button"
               onClick={() => setShowLandlordNotice(true)}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-stone-300 px-5 text-sm font-semibold text-ink-900 transition-colors hover:bg-stone-50 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-gray-300 px-5 text-sm font-semibold text-ink-900 transition-colors hover:bg-stone-50 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800"
               title={t('propertyDetails.contactViaWhatsApp')}
             >
               <MessageCircle size={21} strokeWidth={2.25} aria-hidden="true" />
@@ -181,7 +184,7 @@ export default function DetailsSidebar({
             <button
               onClick={onContactAgent}
               disabled={isInitializingChat}
-              className="min-h-12 w-full rounded-xl border-2 border-ink-900 bg-white font-bold text-ink-900 transition-colors hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700"
+              className="min-h-12 w-full rounded-xl border border-gray-300 bg-white font-semibold text-ink-900 transition-colors hover:border-brand-700 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700"
             >
               {isInitializingChat
                 ? t('propertyDetails.startingChat')
@@ -221,11 +224,11 @@ export default function DetailsSidebar({
 
       </div>
       {teamChatUrl && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-lg lg:hidden dark:border-gray-700 dark:bg-gray-900/95">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200 bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden dark:border-gray-700 dark:bg-gray-900/95">
           <div className="mx-auto flex max-w-xl items-center gap-3">
             {property?.pricing && (
-              <p className="min-w-0 shrink">
-                <span className="block truncate text-lg font-extrabold tabular-nums leading-tight text-ink-900 dark:text-white">
+              <p className="shrink-0">
+                <span className="block text-lg font-bold tabular-nums leading-tight text-ink-900 dark:text-white">
                   {formatPrice(
                     property.pricing.monthlyRent,
                     property.pricing.currency,
@@ -238,10 +241,10 @@ export default function DetailsSidebar({
             )}
             <a
               href={teamChatUrl} target="_blank" rel="noopener noreferrer"
-              className="ml-auto flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-700 px-5 text-sm font-bold text-white hover:bg-brand-800"
+              className="ml-auto flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 text-base font-semibold text-white hover:bg-brand-800"
             >
               <MessageCircle size={20} strokeWidth={2.25} aria-hidden="true" />
-              {sw ? 'Uliza kuhusu nyumba hii' : 'Enquire about this property'}
+              {sw ? 'Uliza' : 'Enquire'}
             </a>
           </div>
         </div>

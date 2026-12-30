@@ -90,7 +90,8 @@ export function toTitleCase(value?: string): string {
   return normalized
     .split(' ')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-    .join(' ');
+    .join(' ')
+    .replace(/\bDar Es Salaam\b/g, 'Dar es Salaam');
 }
 
 export const formatter = new Intl.NumberFormat('en-US');

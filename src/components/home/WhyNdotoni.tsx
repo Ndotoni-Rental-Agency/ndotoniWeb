@@ -14,13 +14,12 @@ export function WhyNdotoni() {
   const sw = language === 'sw';
   return (
     <section className={styles.service} aria-labelledby="why-ndotoni-title">
-      <div className={styles.serviceIntro}>
-        <p className={styles.eyebrow}>{sw ? 'NJIA YA KWENDA NYUMBANI' : 'A MORE PERSONAL WAY HOME'}</p>
-        <h2 id="why-ndotoni-title" className={styles.serviceTitle}>{sw ? 'Hatua inayofuata, tuko pamoja.' : 'Your next chapter. A little guidance.'}</h2>
-        <p>{sw ? 'Kutafuta nyumba ni uamuzi mkubwa. Anza kwa kuangalia, uliza maswali, na upate msaada wa timu yetu kupitia WhatsApp.' : 'Finding a home is a big decision. Take your time, ask your questions, and reach our team on WhatsApp when you need a hand.'}</p>
+      <div className={styles.sectionHead}>
+        <h2 id="why-ndotoni-title" className={styles.sectionTitle}>{sw ? 'Hatua inayofuata, tuko pamoja.' : 'Your next chapter. A little guidance.'}</h2>
+        <p className={styles.sectionDescription}>{sw ? 'Kutafuta nyumba ni uamuzi mkubwa. Anza kwa kuangalia, uliza maswali, na upate msaada wa timu yetu kupitia WhatsApp.' : 'Finding a home is a big decision. Take your time, ask your questions, and reach our team on WhatsApp when you need a hand.'}</p>
       </div>
       <ol className={styles.serviceSteps}>
-        {steps.map((step, index) => <li key={step.en} className={styles.serviceStep}><span aria-hidden="true">0{index + 1}</span><div><h3>{sw ? step.sw : step.en}</h3><p>{sw ? step.bodySw : step.bodyEn}</p></div></li>)}
+        {steps.map((step) => <li key={step.en} className={styles.serviceStep}><h3>{sw ? step.sw : step.en}</h3><p>{sw ? step.bodySw : step.bodyEn}</p></li>)}
       </ol>
     </section>
   );

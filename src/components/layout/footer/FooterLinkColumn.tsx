@@ -15,7 +15,7 @@ type FooterLinkColumnProps = {
 export function FooterLinkColumn({ title, links }: FooterLinkColumnProps) {
   return (
     <div>
-      <h3 className="text-[11px] font-semibold text-ink-700 dark:text-gray-100 tracking-[0.18em] uppercase mb-4">
+      <h3 className="mb-4 text-sm font-semibold text-ink-900 dark:text-gray-100">
         {title}
       </h3>
       <ul className="space-y-2.5">

@@ -21,19 +21,19 @@ export default function VerifiedPropertyBadge({
   if (!verified) return null;
 
   const sizeClasses = {
-    sm: 'text-[11px] gap-1.5',
-    md: 'text-sm gap-2',
+    sm: 'text-sm gap-1.5',
+    md: 'text-base gap-1.5',
   };
 
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200',
+        'inline-flex shrink-0 items-center font-medium text-brand-800 dark:text-brand-300',
         sizeClasses[size],
         className
       )}
     >
-      <ShieldCheckIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <ShieldCheckIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
       <span className="whitespace-nowrap">{t('propertyDetails.verifiedProperty')}</span>
     </span>
   );

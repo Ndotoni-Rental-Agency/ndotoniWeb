@@ -165,7 +165,7 @@ export default function NaturalLanguageSearch({
           />
           {children && <div className="mt-3 flex justify-end">
             <button type="submit" disabled={loading || text.trim().length < 3}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-700 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 disabled:cursor-not-allowed disabled:opacity-50">
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 text-base font-semibold text-white transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 disabled:cursor-not-allowed disabled:opacity-50">
               {loading ? <ThinkingDots /> : <Search size={18} aria-hidden="true" />}
               {loading ? (sw ? 'Tunatafuta…' : 'Finding homes…') : (sw ? 'Tafuta nyumba' : 'Find homes')}
             </button>
@@ -181,7 +181,7 @@ export default function NaturalLanguageSearch({
         {children ? <div className={design.unifiedFields}>
           {children}
           <button type="submit" className={design.searchSubmit} disabled={loading} aria-label={sw ? 'Tafuta nyumba' : 'Find homes'}>
-            {loading ? <ThinkingDots /> : <Search size={22} aria-hidden="true" />}
+            {loading ? <ThinkingDots /> : <><Search size={19} aria-hidden="true" />{sw ? 'Tafuta' : 'Search'}</>}
           </button>
         </div> : null}
         {children ? <details ref={descriptionRef} className={design.descriptionDetails} open={filters.originalText ? true : undefined} onToggle={(event) => {
