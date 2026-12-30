@@ -87,7 +87,7 @@ export default function DetailsSidebar({
         whatsappNumber,
         property.title,
         property.propertyId,
-        `${sw ? 'Habari! Nyumba hii bado ipo? Naweza kupanga kuitembelea? Mnahitaji kodi ya miezi mingapi mapema, na jumla ya gharama za kuhamia ni kiasi gani?' : 'Hello! Is this home still available? Can I arrange a viewing? How many months of rent are required in advance, and what is the total move-in cost?'}\n\n${window.location.origin}/property/${property.propertyId}`,
+        `${property.monthlyStayId ? (sw ? 'Habari! Nahitaji kukaa hapa kwa mwezi mmoja au zaidi. Je, iko wazi, na bei ya mwezi inajumuisha nini?' : 'Hello! I would like to stay here for a month or more. Is it free, and what does the monthly price include?') : sw ? 'Habari! Nyumba hii bado ipo? Naweza kupanga kuitembelea? Mnahitaji kodi ya miezi mingapi mapema, na jumla ya gharama za kuhamia ni kiasi gani?' : 'Hello! Is this home still available? Can I arrange a viewing? How many months of rent are required in advance, and what is the total move-in cost?'}\n\n${window.location.origin}/property/${property.propertyId}`,
       );
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       setShowLandlordNotice(false);

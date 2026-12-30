@@ -17,7 +17,9 @@ export function PropertyHeader({ property }: { property: Property }) {
     <header className={design.propertyHeading}>
       <div className="min-w-0">
         <div className={design.propertyMeta}>
-          <p className={design.eyebrow}>{sw ? 'MAKAZI YA MUDA MREFU' : 'LONG-TERM HOME'}</p>
+          <p className={design.eyebrow}>{property.monthlyStayId
+              ? sw ? 'YENYE SAMANI, KWA MWEZI' : 'FURNISHED MONTHLY STAY'
+              : sw ? 'MAKAZI YA MUDA MREFU' : 'LONG-TERM HOME'}</p>
           {property.verified && <VerifiedPropertyBadge verified size="md" />}
         </div>
         <h1 className={design.title}>{property.title}</h1>
@@ -30,7 +32,7 @@ export function PropertyHeader({ property }: { property: Property }) {
       </div>
       {property.pricing && (
         <div className={design.rentSummary}>
-          <p>{sw ? 'Kodi ya kila mwezi' : 'Monthly rent'}</p>
+          <p>{property.monthlyStayId ? (sw ? 'Bei kwa mwezi' : 'Price per month') : sw ? 'Kodi ya kila mwezi' : 'Monthly rent'}</p>
           <p>{formatCurrency(property.pricing.monthlyRent, property.pricing.currency)}</p>
         </div>
       )}

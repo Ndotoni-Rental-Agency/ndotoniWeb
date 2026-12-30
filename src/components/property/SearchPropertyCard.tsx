@@ -202,6 +202,12 @@ const SearchPropertyCard: React.FC<SearchPropertyCardProps> = memo(
               </div>
             )}
 
+            {property.monthlyStayId && (
+              <span className="absolute bottom-3 left-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-ink-900 shadow-sm dark:bg-gray-900/90 dark:text-white">
+                {language === 'sw' ? 'Ina samani · kwa mwezi' : 'Furnished · monthly'}
+              </span>
+            )}
+
             {/* Top overlay: favorite + chat */}
             <div className="absolute top-3 right-3 flex items-center gap-2">
               {featureFlags.enableInAppChat && (

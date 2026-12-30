@@ -23,8 +23,8 @@ export function NeedHelpBanner() {
               </h2>
               <p className="text-ink-500 dark:text-stone-300 text-sm sm:text-base leading-relaxed max-w-xl">
                 {language === 'sw'
-                  ? 'Tuambie mahitaji yako na timu yetu itakutafutia nyumba inayofaa. Au tuandikie moja kwa moja WhatsApp.'
-                  : 'Tell us what you need and our team will find the right home for you. Or message us directly on WhatsApp.'}
+                  ? 'Unatafuta nyumba isiyo na samani au ya bei nafuu zaidi? Tuambie eneo, bajeti na idadi ya vyumba, na timu yetu itakusaidia kutafuta.'
+                  : 'Need an unfurnished or cheaper home? Tell us the area, budget and number of bedrooms, and our team will help you look.'}
               </p>
             </div>
 

@@ -1266,6 +1266,7 @@ type Property @aws_api_key @aws_cognito_user_pools {
   specifications: PropertySpecifications @aws_api_key @aws_cognito_user_pools @aws_iam
   status: PropertyStatus! @aws_api_key @aws_cognito_user_pools @aws_iam
   title: String! @aws_api_key @aws_cognito_user_pools @aws_iam
+  monthlyStayId: ID
   unitLabel: String @aws_api_key @aws_cognito_user_pools @aws_iam
   updatedAt: AWSDateTime @aws_api_key @aws_cognito_user_pools @aws_iam
   verified: Boolean! @aws_api_key @aws_cognito_user_pools @aws_iam
@@ -1298,6 +1299,7 @@ type PropertyCard @aws_api_key @aws_cognito_user_pools {
   street: String
   thumbnail: String
   title: String!
+  monthlyStayId: ID
   verified: Boolean!
   ward: String
 }

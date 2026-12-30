@@ -481,6 +481,7 @@ export const getCategorizedProperties = /* GraphQL */ `query GetCategorizedPrope
         ward
         street
         monthlyRent
+        monthlyStayId
         propertyId
         propertyType
         region
@@ -502,6 +503,7 @@ export const getCategorizedProperties = /* GraphQL */ `query GetCategorizedPrope
         ward
         street
         monthlyRent
+        monthlyStayId
         propertyId
         propertyType
         region
@@ -523,6 +525,7 @@ export const getCategorizedProperties = /* GraphQL */ `query GetCategorizedPrope
         ward
         street
         monthlyRent
+        monthlyStayId
         propertyId
         propertyType
         region
@@ -544,6 +547,7 @@ export const getCategorizedProperties = /* GraphQL */ `query GetCategorizedPrope
         ward
         street
         monthlyRent
+        monthlyStayId
         propertyId
         propertyType
         region
@@ -565,6 +569,7 @@ export const getCategorizedProperties = /* GraphQL */ `query GetCategorizedPrope
         ward
         street
         monthlyRent
+        monthlyStayId
         propertyId
         propertyType
         region
@@ -586,6 +591,7 @@ export const getCategorizedProperties = /* GraphQL */ `query GetCategorizedPrope
         ward
         street
         monthlyRent
+        monthlyStayId
         propertyId
         propertyType
         region
@@ -718,6 +724,7 @@ export const getInitialAppState = /* GraphQL */ `query GetInitialAppState($limit
           ward
           street
           monthlyRent
+          monthlyStayId
           propertyId
           propertyType
           region
@@ -738,6 +745,7 @@ export const getInitialAppState = /* GraphQL */ `query GetInitialAppState($limit
           ward
           street
           monthlyRent
+          monthlyStayId
           propertyId
           propertyType
           region
@@ -758,6 +766,7 @@ export const getInitialAppState = /* GraphQL */ `query GetInitialAppState($limit
           ward
           street
           monthlyRent
+          monthlyStayId
           propertyId
           propertyType
           region
@@ -778,6 +787,7 @@ export const getInitialAppState = /* GraphQL */ `query GetInitialAppState($limit
           ward
           street
           monthlyRent
+          monthlyStayId
           propertyId
           propertyType
           region
@@ -798,6 +808,7 @@ export const getInitialAppState = /* GraphQL */ `query GetInitialAppState($limit
           ward
           street
           monthlyRent
+          monthlyStayId
           propertyId
           propertyType
           region
@@ -818,6 +829,7 @@ export const getInitialAppState = /* GraphQL */ `query GetInitialAppState($limit
           ward
           street
           monthlyRent
+          monthlyStayId
           propertyId
           propertyType
           region
@@ -850,6 +862,7 @@ export const getInitialAppStateFast = /* GraphQL */ `query GetInitialAppStateFas
           ward
           street
           monthlyRent
+          monthlyStayId
           propertyId
           propertyType
           region
@@ -870,6 +883,7 @@ export const getInitialAppStateFast = /* GraphQL */ `query GetInitialAppStateFas
           ward
           street
           monthlyRent
+          monthlyStayId
           propertyId
           propertyType
           region
@@ -890,6 +904,7 @@ export const getInitialAppStateFast = /* GraphQL */ `query GetInitialAppStateFas
           ward
           street
           monthlyRent
+          monthlyStayId
           propertyId
           propertyType
           region
@@ -910,6 +925,7 @@ export const getInitialAppStateFast = /* GraphQL */ `query GetInitialAppStateFas
           ward
           street
           monthlyRent
+          monthlyStayId
           propertyId
           propertyType
           region
@@ -930,6 +946,7 @@ export const getInitialAppStateFast = /* GraphQL */ `query GetInitialAppStateFas
           ward
           street
           monthlyRent
+          monthlyStayId
           propertyId
           propertyType
           region
@@ -950,6 +967,7 @@ export const getInitialAppStateFast = /* GraphQL */ `query GetInitialAppStateFas
           ward
           street
           monthlyRent
+          monthlyStayId
           propertyId
           propertyType
           region
@@ -1397,6 +1415,7 @@ export const getPropertiesByCategory = /* GraphQL */ `query GetPropertiesByCateg
       ward
       street
       monthlyRent
+      monthlyStayId
       propertyId
       propertyType
       region
@@ -1448,6 +1467,7 @@ export const getPropertiesByLocation = /* GraphQL */ `query GetPropertiesByLocat
       ward
       street
       monthlyRent
+      monthlyStayId
       propertyId
       propertyType
       region
@@ -1533,6 +1553,7 @@ export const getProperty = /* GraphQL */ `query GetProperty($propertyId: ID!) {
     }
     status
     title
+    monthlyStayId
     unitLabel
     updatedAt
     verified
@@ -1693,6 +1714,7 @@ export const getRelatedProperties = /* GraphQL */ `query GetRelatedProperties(
       ward
       street
       monthlyRent
+      monthlyStayId
       propertyId
       propertyType
       region
@@ -1708,6 +1730,7 @@ export const getRelatedProperties = /* GraphQL */ `query GetRelatedProperties(
       ward
       street
       monthlyRent
+      monthlyStayId
       propertyId
       propertyType
       region
@@ -1723,6 +1746,7 @@ export const getRelatedProperties = /* GraphQL */ `query GetRelatedProperties(
       ward
       street
       monthlyRent
+      monthlyStayId
       propertyId
       propertyType
       region

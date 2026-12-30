@@ -37,6 +37,7 @@ const QUERY = `query GetProperty($propertyId: ID!) {
     createdAt
     description
     groupId
+    monthlyStayId
     isPrimaryUnit
     landlord {
       firstName
@@ -112,6 +113,6 @@ export const fetchLongTermPropertyForSEO = cache(async (propertyId: string): Pro
     throw new Error('Public property API returned an invalid response');
   }
   const property: LongTermPropertySEO | null = result.data.getProperty;
-  if (!property || property.status === 'DRAFT' || property.status === 'DELETED') return null;
+  if (!property || ['DRAFT', 'DELETED', 'INACTIVE'].includes(property.status)) return null;
   return property;
 });

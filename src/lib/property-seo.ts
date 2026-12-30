@@ -18,7 +18,7 @@ export function buildPropertyMetadata(property: LongTermPropertySEO): Metadata {
   const price = property.pricing && Number.isFinite(property.pricing.monthlyRent) && property.pricing.monthlyRent > 0
     ? `Kodi: ${property.pricing.currency} ${property.pricing.monthlyRent.toLocaleString('en-TZ')}/mwezi.` : '';
   const specs = [property.specifications?.bedrooms ? `Vyumba ${property.specifications.bedrooms}` : '', property.specifications?.bathrooms ? `bafu ${property.specifications.bathrooms}` : ''].filter(Boolean).join(', ');
-  const description = snippet([location ? `Nyumba ya kupanga ${location}.` : '', price, specs ? `${specs}.` : '', 'Angalia picha, huduma na maelezo ya nyumba kwenye Ndotoni.'].filter(Boolean).join(' '));
+  const description = snippet([location ? `${property.monthlyStayId ? 'Nyumba yenye samani kwa mwezi' : 'Nyumba ya kupanga'} ${location}.` : '', price, specs ? `${specs}.` : '', 'Angalia picha, huduma na maelezo ya nyumba kwenye Ndotoni.'].filter(Boolean).join(' '));
   const image = property.media?.images?.[0] || undefined;
   const title = `${name}${location && !name.toLowerCase().includes(location.toLowerCase()) ? ` – ${location}` : ''} | Ndotoni`;
   const canonical = propertyCanonical(property.propertyId);

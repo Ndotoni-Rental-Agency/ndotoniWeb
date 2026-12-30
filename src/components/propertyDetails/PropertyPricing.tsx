@@ -12,6 +12,8 @@ type Props = {
 export default function PropertyPricing({ property, formatPrice }: Props) {
   const { t, language } = useLanguage();
   if (!property?.pricing) return null;
+  const sw = language === 'sw';
+  const bills = property.pricing.utilitiesIncluded;
 
   return (
     <section id="costs">
@@ -31,12 +33,38 @@ export default function PropertyPricing({ property, formatPrice }: Props) {
             )}
           </dd>
         </div>
+        {property.monthlyStayId && (
+          <div className="flex items-center justify-between gap-4 py-5">
+            <dt className="text-ink-500 dark:text-gray-400">
+              {sw ? 'Umeme, maji na intaneti' : 'Electricity, water and internet'}
+            </dt>
+            <dd className="text-right font-semibold text-ink-900 dark:text-white">
+              {bills === true
+                ? sw ? 'Zimejumuishwa' : 'Included'
+                : bills === false
+                  ? sw ? 'Unalipa mwenyewe' : 'Paid separately'
+                  : sw ? 'Muulize mwenyeji' : 'Ask the host'}
+            </dd>
+          </div>
+        )}
       </dl>
       <p className="mt-4 max-w-prose text-sm leading-relaxed text-ink-500 dark:text-gray-400">
-        {language === 'sw'
-          ? 'Thibitisha miezi ya kodi ya kulipia mapema na mwenye tangazo.'
-          : 'Confirm the number of rent months payable in advance with the contact.'}
+        {property.monthlyStayId
+          ? sw
+            ? 'Bei hii ya mwezi mmoja imekubaliwa na mwenyeji. Thibitisha tarehe zako kabla ya kulipa.'
+            : 'The host has agreed this price for one month. Confirm your dates before you pay.'
+          : sw
+            ? 'Thibitisha miezi ya kodi ya kulipia mapema na mwenye tangazo.'
+            : 'Confirm the number of rent months payable in advance with the contact.'}
       </p>
+      {property.monthlyStayId && (
+        <a
+          href={`https://www.ndotonistays.com/property/${encodeURIComponent(property.monthlyStayId)}`}
+          className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-brand-800 underline-offset-4 hover:underline dark:text-brand-300"
+        >
+          {sw ? 'Unakaa chini ya mwezi? Angalia bei kwa usiku' : 'Staying less than a month? See the nightly price'}
+        </a>
+      )}
     </section>
   );
 }

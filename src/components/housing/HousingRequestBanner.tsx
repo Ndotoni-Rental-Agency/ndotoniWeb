@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { HousingRequestForm } from './HousingRequestForm';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 
 /**
@@ -10,6 +11,7 @@ import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
  */
 export function HousingRequestBanner({ className = '' }: { className?: string }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const sw = useLanguage().language === 'sw';
 
   if (isExpanded) {
     return (
@@ -30,14 +32,16 @@ export function HousingRequestBanner({ className = '' }: { className?: string })
         </div>
         <div className="flex-1 min-w-0">
           <h3 className="font-semibold text-gray-900 dark:text-white text-sm sm:text-base">
-            Hukupata unachotaka?
+            {sw ? 'Hukupata unachotaka?' : "Didn't find what you want?"}
           </h3>
           <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-            Tuambie unataka nini hasa — timu yetu itakutafutia nyumba inayofaa.
+            {sw
+              ? 'Unatafuta nyumba isiyo na samani au ya bei nafuu zaidi? Tuambie, tukusaidie kutafuta.'
+              : 'Need an unfurnished or cheaper home? Tell us and we will help you look.'}
           </p>
         </div>
         <div className="flex-shrink-0 text-brand-600 dark:text-brand-400 font-medium text-sm hidden sm:block">
-          Eleza →
+          {sw ? 'Eleza →' : 'Tell us →'}
         </div>
       </div>
     </button>
