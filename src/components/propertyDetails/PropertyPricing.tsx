@@ -51,8 +51,8 @@ export default function PropertyPricing({ property, formatPrice }: Props) {
       <p className="mt-4 max-w-prose text-sm leading-relaxed text-ink-500 dark:text-gray-400">
         {property.monthlyStayId
           ? sw
-            ? 'Bei hii ya mwezi mmoja imekubaliwa na mwenyeji. Thibitisha tarehe zako kabla ya kulipa.'
-            : 'The host has agreed this price for one month. Confirm your dates before you pay.'
+            ? 'Hii ni bei ya makadirio kwa mwezi mmoja. Tutaithibitisha pamoja na tarehe zako na mwenyeji kabla hujalipa.'
+            : 'This is a guide price for one month. We confirm it and your dates with the host before you pay.'
           : sw
             ? 'Thibitisha miezi ya kodi ya kulipia mapema na mwenye tangazo.'
             : 'Confirm the number of rent months payable in advance with the contact.'}
