@@ -191,7 +191,7 @@ const SearchPropertyCard: React.FC<SearchPropertyCardProps> = memo(
                 {priceLabel}
               </span>
             </p>
-            <ListedPrice amount={price} currency={property.currency} />
+            <ListedPrice amount={price} currency={property.currency} guide={!!property.monthlyStayId} />
             <h3 className="mt-1 line-clamp-2 text-base font-medium leading-6 text-ink-900 underline-offset-4 group-hover:underline dark:text-white">
               {property.title}
             </h3>

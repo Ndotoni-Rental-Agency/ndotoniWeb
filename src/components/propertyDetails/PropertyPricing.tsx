@@ -28,7 +28,7 @@ export default function PropertyPricing({ property }: Props) {
           </dt>
           <dd className="font-semibold tabular-nums text-ink-900 dark:text-white">
             <HomePrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} />
-            <ListedPrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} className="block text-right text-sm font-normal text-ink-500 dark:text-gray-400" />
+            <ListedPrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} guide={!!property.monthlyStayId} className="block text-right text-sm font-normal text-ink-500 dark:text-gray-400" />
           </dd>
         </div>
         {property.monthlyStayId && (

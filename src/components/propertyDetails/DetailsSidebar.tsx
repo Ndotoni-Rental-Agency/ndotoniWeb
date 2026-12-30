@@ -131,7 +131,7 @@ export default function DetailsSidebar({
             <p className="mb-4 hidden border-b border-ink-200 pb-4 text-[26px] font-bold leading-tight tracking-tight tabular-nums text-ink-900 lg:block dark:border-gray-700 dark:text-white">
               <HomePrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} />{' '}
               <span className="text-base font-normal tracking-normal text-ink-500 dark:text-gray-400">{t('propertyDetails.perMonth')}</span>
-              <ListedPrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} className="block text-sm font-normal tracking-normal text-ink-500 dark:text-gray-400" />
+              <ListedPrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} guide={!!property.monthlyStayId} className="block text-sm font-normal tracking-normal text-ink-500 dark:text-gray-400" />
             </p>
           )}
           <h2 className="text-lg font-semibold text-ink-900 dark:text-white">

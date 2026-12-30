@@ -32,7 +32,7 @@ export function PropertyHeader({ property }: { property: Property }) {
       {property.pricing && (
         <p className={design.rentSummary}>
           <HomePrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} /> <span>{sw ? 'kwa mwezi' : 'per month'}</span>
-          <ListedPrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} className="block text-sm font-normal text-ink-500 dark:text-gray-400" />
+          <ListedPrice amount={property.pricing.monthlyRent} currency={property.pricing.currency} guide={!!property.monthlyStayId} className="block text-sm font-normal text-ink-500 dark:text-gray-400" />
         </p>
       )}
     </header>
