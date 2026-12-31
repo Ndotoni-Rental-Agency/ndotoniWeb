@@ -11,7 +11,7 @@ export default function TermsOfServicePage() {
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="bg-white rounded-lg shadow-sm p-8 md:p-12">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">Terms of Service</h1>
-          <p className="text-sm text-gray-600 mb-2">Last updated: October 17, 2026</p>
+          <p className="text-sm text-gray-600 mb-2">Last updated: December 31, 2026</p>
           <p className="text-sm font-semibold text-gray-800 mb-8">
             Please read these Terms carefully. They include limitations on Ndotoni's liability, an
             assumption-of-risk provision for interactions with other users, and a waiver of class or
@@ -215,9 +215,27 @@ export default function TermsOfServicePage() {
 
               <h3 className="text-xl font-semibold text-gray-900 mb-3">10.2 User Content</h3>
               <p className="text-gray-700 mb-4">
-                You retain ownership of content you post (property listings, photos, reviews). By posting
-                content, you grant Ndotoni a non-exclusive, worldwide, royalty-free license to use, display,
-                and distribute your content on the platform.
+                You retain ownership of content you post (property listings, photos,
+                videos, reviews). By posting content, or giving it to us to post for
+                you, you grant Ndotoni a non-exclusive, worldwide, royalty-free license
+                to use, display, and distribute it on the platform.
+              </p>
+              <p className="text-gray-700 mb-4">
+                <strong>Promoting your listing.</strong> You also allow Ndotoni to use
+                your listing's photos, videos, name, description, general location and
+                price to promote your listing and Ndotoni outside the platform. This
+                includes social media, paid ads, messages, email and partner websites.
+                We may crop, resize, translate, or combine this content with other
+                listings, music or text, but we will not knowingly misrepresent your
+                property. We will not include your exact address or phone number in
+                these promotions without your permission. You will not be charged or
+                paid for them.
+              </p>
+              <p className="text-gray-700 mb-4">
+                <strong>Opting out.</strong> To stop future promotion of your listing,
+                email info@ndotoni.com. We will stop using it in new promotions and end
+                active paid ads that feature it within 7 days. Copies already shared by
+                other people may remain online.
               </p>
               <p className="text-gray-700 mb-4">
                 You represent that you have the right to post your content and that it doesn't violate
